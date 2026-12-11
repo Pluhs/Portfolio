@@ -6,9 +6,9 @@ import { StudioScene } from './Studio'
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-const themeColors = { 1: '#f8f8f6', 2: '#090e30', 3: '#07191b', 4: '#f8f8f6' }
+const themeColors = { 1: '#f8f8f6', 2: '#090e30', 3: '#07191b', 4: '#f8f8f6', 5: '#fff3cd' }
 
-export function useMotion(test: '1' | '2' | '3' | '4') {
+export function useMotion(test: '1' | '2' | '3' | '4' | '5') {
   const classic = test === '1'
   const [paused, setPaused] = useState(() => {
     if (classic || reduceMotion.matches) return true

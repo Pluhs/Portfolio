@@ -11,6 +11,7 @@ import './studio.css'
 import './studio-work.css'
 import './edition.css'
 import './edition-work.css'
+import './chroma.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

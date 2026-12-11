@@ -1,0 +1,111 @@
+/* Test 5 prints the same layout on different colours of paper. */
+html:has(.chroma) { background: #fff3cd; }
+.chroma {
+  --paper: #fff3cd;
+  --ink: #141435;
+  --blue: #2429e8;
+  --coral: #ff4817;
+  --sun: #ffce00;
+  --pink: #ff80c9;
+  --teal: #00b89d;
+  --cream: #fffae3;
+  --lavender: #d9d5ff;
+  --mint: #98f0cd;
+  --rose: #ffbdde;
+  color: var(--ink);
+  background: var(--paper) var(--grain);
+  isolation: isolate;
+  overflow-x: clip;
+}
+.chroma[data-paused=false] { transition: background-color .65s var(--snap); }
+
+.chroma:has(.portrait[aria-pressed=true]) {
+  --paper: #c6e9ff;
+  --blue: #5222bd;
+  --sun: #ff82c9;
+  --pink: #ffbf20;
+}
+
+.chroma .wordmark span,
+.chroma .location svg,
+.chroma .intro p svg { color: var(--coral); }
+.chroma .local-time svg,
+.chroma h1 b:last-child,
+.chroma .tabs button[aria-selected=true],
+.chroma .project-status,
+.chroma .plus,
+.chroma .experience-toggle { color: var(--blue); }
+.chroma h1 span { background: var(--coral); }
+.chroma .intro p path { stroke-width: 3; }
+.chroma .intro p a:is(:hover, :focus-visible) { color: var(--ink); }
+@media (hover: hover) {
+  .chroma[data-paused=false] h1 b:last-child i:hover { color: var(--ink); }
+}
+
+/* The two layers behind the cutout move independently of the photograph. */
+.chroma .backdrop > circle {
+  fill: var(--coral);
+  transition: fill .48s;
+}
+.chroma .portrait[aria-pressed=true] .backdrop > circle { fill: #3038ed; }
+.chroma .scallop,
+.chroma .ribbon {
+  transform-origin: 350px 325px;
+  transition: transform .68s var(--snap), fill .5s, scale .95s var(--spring);
+}
+.chroma .scallop { transform: translate(calc(var(--dx) * -7px), calc(var(--dy) * -6px)); }
+/* Leave room for the last letter of the name when the columns sit side by side. */
+@media (min-width: 741px) {
+  .chroma .scallop { translate: 15px 0; }
+}
+.chroma .ribbon { transform: translate(calc(var(--dx) * 8px), calc(var(--dy) * 11px)); }
+.chroma .sparkles g:first-child { color: var(--teal); }
+.chroma .sparkles g:nth-child(2) { color: var(--blue); }
+.chroma .sparkles g:last-child { color: var(--coral); }
+.chroma .loop use { stroke-width: 2.5; }
+.chroma .satellite { stroke: none; }
+.chroma .portrait[aria-pressed=true] .satellite { fill: var(--pink); }
+
+@starting-style {
+  .chroma .scallop { scale: .34; }
+  .chroma .ribbon { scale: .52; }
+}
+
+/* Extend the paper past the shared type column without moving any anchors. */
+.chroma .work { --sheet: var(--lavender); }
+.chroma .work:has(#tab-asyncra[aria-selected=true]) { --sheet: #bbdffe; }
+.chroma .work:has(#tab-aeroml[aria-selected=true]) { --sheet: #adf0d9; }
+.chroma .work:has(#tab-sgtv[aria-selected=true]) { --sheet: #ffd1b4; }
+.chroma .more {
+  position: relative;
+  --sheet: var(--rose);
+}
+.chroma :is(.work, .more)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px calc(50% - 50vw) 0;
+  background: var(--sheet) var(--grain);
+  transition: background-color .5s var(--snap);
+}
+
+.chroma .work-heading button { background: var(--cream); }
+.chroma .work-heading button:is(:hover, :focus-visible) {
+  color: var(--cream);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.chroma .gallery-stage { background-color: var(--mint); }
+.chroma .gallery-stage svg { background: var(--cream); border: 1px solid var(--ink); }
+.chroma .sgtv-art { background-color: #a8efc4; }
+.chroma .project-info p a { text-decoration: underline; text-underline-offset: .16em; }
+.chroma .queue-demo { background-color: var(--ink); --paper: var(--cream); }
+.chroma .queue-demo :focus-visible { outline-color: white; }
+
+.chroma #contact { color: #fff3cd; }
+.chroma .contact-main h2 .arrow { color: var(--sun); }
+.chroma .footer-orbit circle {
+  transition: translate .7s var(--spring), fill .42s;
+}
+.chroma .contact-main:has(a:hover, a:focus-visible) circle:first-child { translate: -12% 7%; }
+.chroma .contact-main:has(a:hover, a:focus-visible) circle:nth-child(2) { translate: 18% -10%; }

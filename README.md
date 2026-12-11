@@ -14,10 +14,15 @@ npm run dev
 
 | Version | Preview path | Local branch |
 | --- | --- | --- |
-| Test 4 · Animated portrait | `/Portfolio/` or `/Portfolio/?test=4` | `codex/test-4` |
+| Test 5 · Colour poster | `/Portfolio/` or `/Portfolio/?test=5` | `codex/test-5` |
+| Test 4 · Animated portrait | `/Portfolio/?test=4` | `codex/test-4` |
 | Test 3 · Rainy studio | `/Portfolio/?test=3` | `codex/test-3` |
 | Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
 | Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
+
+Test 5 starts with a full-colour portrait. Tap it to switch between the original
+photo and a violet and peach print with the Montréal skyline. The work section
+changes colour with each project.
 
 In Test 4, move over the name, location or portrait. Tap the portrait to reveal
 the original photo in colour and the Montréal skyline. Tap again to return to the print.
@@ -25,8 +30,8 @@ the original photo in colour and the Montréal skyline. Tap again to return to t
 Test 3 has three interactive objects. Switch the desk lamp, tap the monitor to see the
 Montréal clock, or pet the cat. The speaker plays synthesized rain only when enabled.
 In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
-on the focused controls. The pause preference is stored in the browser. All three animated
-versions start paused when the system requests reduced motion.
+on the focused controls. The pause preference is stored in the browser. Tests 2–5
+start paused when the system requests reduced motion.
 
 ## Production build
 

@@ -10,8 +10,8 @@ import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
 const preview = new URLSearchParams(location.search).get('test')
-const test = preview === '1' || preview === '2' || preview === '3' ? preview : '4'
-const theme = { 1: undefined, 2: 'expedition', 3: 'expedition studio', 4: 'edition' }[test]
+const test = preview === '1' || preview === '2' || preview === '3' || preview === '4' ? preview : '5'
+const theme = { 1: undefined, 2: 'expedition', 3: 'expedition studio', 4: 'edition', 5: 'edition chroma' }[test]
 
 function MontrealClock() {
   return (
@@ -87,7 +87,7 @@ function Socials() {
 }
 
 function lettering(word: string) {
-  if (test !== '4') return word
+  if (test === '1') return word
   return Array.from(word, (letter, index) => <i key={index}>{letter}</i>)
 }
 
@@ -97,7 +97,7 @@ function Intro({ paused }: { paused: boolean }) {
       <h1 id="name" aria-label="Mohammed Al Assad">
         <b>{lettering('Mohammed')}</b><br /><b>{lettering('Al Assad')}<span aria-hidden="true">.</span></b>
       </h1>
-      <Portrait interactive={test === '4'} paused={paused} />
+      <Portrait interactive={test !== '1'} chroma={test === '5'} paused={paused} />
       <p>DevOps Developer at <a href="#experience">Ericsson<svg viewBox="0 0 140 12" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d="M1 8Q68 -1 138 5Q70 1 13 11" stroke="currentColor" fill="none" strokeWidth="2.5" />
       </svg></a>. I build backend systems and desktop tools for training machine learning models.</p>
@@ -145,6 +145,10 @@ function Contact({ children }: { children?: ReactNode }) {
             </div>
           </div>
           <svg className="footer-orbit" viewBox="0 0 320 200" aria-hidden="true">
+            {test === '5' && <>
+              <circle cx="166" cy="81" r="76" fill="var(--sun)" />
+              <circle cx="200" cy="134" r="47" fill="var(--pink)" />
+            </>}
             <ellipse cx="160" cy="100" rx="164" ry="53" transform="rotate(-27 160 100)" fill="none" stroke="currentColor" strokeWidth="2" />
             <Star x={112} y={55} r={24} /><Star x={229} y={128} r={25} />
           </svg>
@@ -176,8 +180,9 @@ export default function App() {
         {test !== '1' && <MotionToggle paused={paused} toggle={toggleMotion} />}
       </Header>
       <main>
-        {test === '1' || test === '4' ? <Intro paused={paused} />
-          : <AdventureIntro studio={test === '3'} paused={paused}><Socials /></AdventureIntro>}
+        {test === '2' || test === '3'
+          ? <AdventureIntro studio={test === '3'} paused={paused}><Socials /></AdventureIntro>
+          : <Intro paused={paused} />}
         <Work />
         <MoreProjects />
         <Experience />
