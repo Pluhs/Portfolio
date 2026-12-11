@@ -10,8 +10,16 @@ import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
 const preview = new URLSearchParams(location.search).get('test')
-const test = preview === '1' || preview === '2' || preview === '3' || preview === '4' ? preview : '5'
-const theme = { 1: undefined, 2: 'expedition', 3: 'expedition studio', 4: 'edition', 5: 'edition chroma' }[test]
+const versions = [
+  { id: '1', theme: undefined, color: '#f8f8f6' },
+  { id: '2', theme: 'expedition', color: '#090e30' },
+  { id: '3', theme: 'expedition studio', color: '#07191b' },
+  { id: '4', theme: 'edition', color: '#f8f8f6' },
+  { id: '5', theme: 'edition chroma', color: '#fff3cd' },
+  { id: '6', theme: 'expedition studio studio-sans', color: '#07191b' },
+]
+const { id: test, theme, color } = versions.find(v => v.id === preview) ?? versions[versions.length - 1]
+const studio = test === '3' || test === '6'
 
 function MontrealClock() {
   return (
@@ -164,7 +172,7 @@ function Contact({ children }: { children?: ReactNode }) {
 }
 
 export default function App() {
-  const [paused, toggleMotion] = useMotion(test)
+  const [paused, toggleMotion] = useMotion(test, color)
   useEffect(() => {
     // Resolve incoming project links after React has added the matching anchors.
     if (location.hash && !window.scrollY) {
@@ -176,18 +184,18 @@ export default function App() {
     <div id="top" className={theme} data-paused={test === '1' ? undefined : paused}>
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Header>
-        {test === '3' && <RainSound />}
+        {studio && <RainSound />}
         {test !== '1' && <MotionToggle paused={paused} toggle={toggleMotion} />}
       </Header>
       <main>
-        {test === '2' || test === '3'
-          ? <AdventureIntro studio={test === '3'} paused={paused}><Socials /></AdventureIntro>
+        {test === '2' || studio
+          ? <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>
           : <Intro paused={paused} />}
         <Work />
         <MoreProjects />
         <Experience />
       </main>
-      <Contact>{test === '3' && <StudioWindow paused={paused} />}</Contact>
+      <Contact>{studio && <StudioWindow paused={paused} />}</Contact>
     </div>
   )
 }

@@ -4,7 +4,8 @@
   --paper: #f8f8f6;
   --mono: 'DM Mono', monospace;
   --section-pad: clamp(36px, 3.7vw, 64px);
-  font-family: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--sans);
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -459,8 +460,8 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Test 4 starts paused, but allows playing the animations explicitly. */
-  html:not(:has(.edition[data-paused=false])) {
+  /* Let visitors explicitly start motion after the initial reduced-motion pause. */
+  html:not(:has(:is(.edition, .studio-sans)[data-paused=false])) {
     .satellite { display: none; }
     .satellite-static { display: block; }
     *, *::after, *::before {

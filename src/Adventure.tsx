@@ -6,9 +6,7 @@ import { StudioScene } from './Studio'
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-const themeColors = { 1: '#f8f8f6', 2: '#090e30', 3: '#07191b', 4: '#f8f8f6', 5: '#fff3cd' }
-
-export function useMotion(test: '1' | '2' | '3' | '4' | '5') {
+export function useMotion(test: string, themeColor: string) {
   const classic = test === '1'
   const [paused, setPaused] = useState(() => {
     if (classic || reduceMotion.matches) return true
@@ -17,14 +15,14 @@ export function useMotion(test: '1' | '2' | '3' | '4' | '5') {
 
   useEffect(() => {
     document.title = `Test ${test} · Mohammed Al Assad — Software Engineer`
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[test])
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
     if (classic) return
     const onChange = () => {
       if (reduceMotion.matches) setPaused(true)
     }
     reduceMotion.addEventListener('change', onChange)
     return () => reduceMotion.removeEventListener('change', onChange)
-  }, [classic, test])
+  }, [classic, test, themeColor])
 
   useEffect(() => {
     if (classic || paused) return

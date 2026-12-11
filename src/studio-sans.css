@@ -1,0 +1,170 @@
+/* Test 6 keeps the studio's scene and palette, with Test 1's type. */
+.studio-sans .wordmark {
+  font: 950 clamp(2rem, 2.9vw, 2.9rem)/1 var(--sans);
+  letter-spacing: -.07em;
+}
+.studio-sans .location { font-family: var(--mono); }
+.studio-sans .nav {
+  font-weight: 580;
+  letter-spacing: -.032em;
+}
+.studio-sans .nav .pill,
+.studio-sans .launch-links .start {
+  clip-path: none;
+  border-radius: 10em;
+  transition: color .22s, background .22s, transform .22s;
+}
+.studio-sans .nav .pill::before,
+.studio-sans .launch-links .start::before { content: none; }
+.studio-sans .nav .pill {
+  padding: .56em 1.25em;
+  background: var(--cream);
+  color: var(--night);
+}
+.studio-sans .nav .pill:is(:hover, :focus-visible) { background: var(--mint); }
+
+/* Fit the type against the left wall, with clearance for the hanging plant. */
+.studio-sans .flight-deck h1 {
+  margin-left: -.049em;
+  font: 780 6.94cqw/.94 var(--sans);
+  letter-spacing: -.059em;
+  word-spacing: .025em;
+  text-shadow: none;
+}
+.studio-sans .flight-deck h1 span {
+  letter-spacing: inherit;
+  transition-timing-function: ease-out;
+}
+.studio-sans .bio p:first-of-type { letter-spacing: -.035em; }
+.studio-sans .bio a { text-decoration-thickness: .065em; }
+.studio-sans .launch-links {
+  font-weight: 625;
+  letter-spacing: -.035em;
+}
+.studio-sans .launch-links .start {
+  font: inherit;
+  font-size: 1.1em;
+  padding: .61em 1.3em;
+}
+.studio-sans .start:is(:hover, :focus-visible) { background: var(--cream); }
+.studio-sans .launch-links .start .arrow { width: 1em; height: 1em; stroke-width: 1.8; }
+.studio-sans .launch-links a:not(.start) { border: 0; }
+
+/* The whole first command needs 14 columns inside the CRT. */
+.studio-sans .monitor {
+  font: 400 1.43cqw/1.55 var(--mono);
+  padding: 1.4cqw 0 0 .95cqw;
+}
+.studio-sans .terminal i { width: .54em; height: .86em; }
+.studio-sans .desk-clock time { font-size: 1.5em; }
+
+/* Retain the studio window frames, gallery transitions and row disclosures. */
+.studio-sans :is(.work, .more, #experience) {
+  --rule: #477169;
+  padding-top: var(--section-pad);
+}
+.studio-sans .work-heading h2,
+.studio-sans .more h2,
+.studio-sans #experience-heading,
+.studio-sans .contact-main h2 {
+  font: 770 clamp(2.3rem, 6.1vw, 6rem)/1 var(--sans);
+  letter-spacing: -.061em;
+}
+.studio-sans .work-heading { gap: clamp(8px, 1.34vw, 22px); align-items: center; }
+.studio-sans .work-heading sup {
+  align-self: flex-start;
+  margin-top: .15em;
+  font-size: .34em;
+  letter-spacing: -.03em;
+  color: var(--mint);
+}
+.studio-sans .work-heading button {
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: clamp(44px, 4.4vw, 70px);
+  aspect-ratio: 1;
+  font-size: clamp(21px, 2.1vw, 33px);
+}
+.studio-sans .work-heading button:last-child { margin-right: 0; }
+.studio-sans .work-heading .arrow { stroke-width: 1.8; }
+.studio-sans .work-heading button:is(:hover, :focus-visible) {
+  background: var(--mint);
+  color: var(--night);
+  border-color: var(--mint);
+}
+.studio-sans .tabs { margin-top: clamp(16px, 2.2vw, 32px); }
+.studio-sans .tabs button {
+  font: 705 clamp(1.12rem, 2.35vw, 2rem)/1.15 var(--sans);
+  letter-spacing: -.045em;
+  padding: .56em 1em .72em 0;
+  text-shadow: none;
+}
+.studio-sans .tabs span { font-size: .68em; }
+.studio-sans .tabs [aria-selected=true]::before { animation-timing-function: ease-out; }
+.studio-sans .tabs [aria-selected=true]::after {
+  inset: calc(50% - .49em) .2em auto auto;
+  width: .36em;
+  height: .8em;
+}
+.studio-sans .project-info,
+.studio-sans .more details div {
+  font-size: clamp(1.05rem, 1.65vw, 1.47rem);
+  line-height: 1.39;
+  letter-spacing: -.025em;
+}
+.studio-sans .project-info h3 {
+  font: 760 clamp(2.55rem, 4.7vw, 4.55rem)/1 var(--sans);
+  letter-spacing: -.06em;
+  text-shadow: none;
+}
+.studio-sans .project-info > * + * { margin-top: .95em; }
+.studio-sans .stack, .studio-sans .project-status {
+  font: clamp(.85rem, 1.32vw, 1.12rem)/1.5 var(--mono);
+  letter-spacing: -.035em;
+}
+.studio-sans .more h2, .studio-sans #experience-heading {
+  font-size: clamp(2.3rem, 4.7vw, 4.55rem);
+  margin-bottom: .35em;
+}
+.studio-sans .more summary { padding-block: .8em; }
+.studio-sans .more summary strong { font-weight: 700; letter-spacing: -.045em; }
+.studio-sans .experience-entries { --row-gap: clamp(18px, 1.8vw, 28px); }
+.studio-sans .experience-row strong { letter-spacing: -.035em; }
+.studio-sans .contact-main h2 { font-size: min(7.5vw, 8.5rem); }
+
+/* Keep the AtlasML gallery controls in view on shorter laptop screens. */
+@media (min-width: 901px) and (min-aspect-ratio: 5 / 3) {
+  .studio-sans #work { padding-top: clamp(24px, 5svh, 56px); }
+  .studio-sans .tabs { margin-block: 2svh 3svh; }
+  .studio-sans .tabs button { padding-block: .45em .55em; }
+}
+
+/* Keep the clock and the copy button on the bare wall beside the leaves. */
+@media (min-width: 1800px) {
+  .studio-sans #contact .shell { width: 80%; }
+}
+@media (min-width: 951px) and (max-width: 1100px) {
+  .studio-sans .header { gap: 1.45vw; }
+  .studio-sans :is(.location, .local-time) { font-size: .8rem; padding-left: 1.45vw; }
+}
+@media (min-width: 741px) and (max-width: 1020px) {
+  .studio-sans .email { font-size: min(1.95vw, 1rem); }
+  .studio-sans .launch-links { gap: 1.02em; }
+  .studio-sans .launch-links .start { padding: .68em 1em; font-size: 1em; }
+}
+@media (max-width: 740px) {
+  .studio-sans .flight-deck h1 { font-size: min(16.4vw, 6.15rem); }
+  .studio-sans .launch-links .start { font-size: 1em; padding: .74em 1.01em; min-height: 44px; }
+  .studio-sans .work-heading h2 { font-size: min(8.65vw, 3.5rem); }
+  .studio-sans .work-heading button { width: clamp(36px, 10.1vw, 46px); min-height: 0; }
+  .studio-sans .tabs button { font-size: clamp(.82rem, 3.9vw, 1.14rem); padding: .45em 0 .8em; }
+  .studio-sans .tabs span { font-size: .76em; }
+  .studio-sans .tabs [aria-selected=true]::after { inset: .48em auto auto calc(50% + .95em); }
+  .studio-sans .project-info h3 { font-size: clamp(2rem, 9vw, 2.55rem); }
+  .studio-sans .contact-main h2 { font-size: min(18vw, 6.5rem); }
+}
+@media (max-width: 370px) {
+  .studio-sans .wordmark { font-size: 1.7rem; }
+  .studio-sans .location { font-size: .65rem; }
+  .studio-sans .work-heading { gap: 6px; }
+}
