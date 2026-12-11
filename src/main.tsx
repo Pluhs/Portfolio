@@ -1,18 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/fraunces'
-import '@fontsource/dm-mono/300.css'
-import '@fontsource/dm-mono/400.css'
-import '@fontsource/dm-mono/500.css'
-import '@fontsource/manrope/400.css'
-import '@fontsource/manrope/500.css'
-import '@fontsource/manrope/600.css'
-import '@fontsource/manrope/700.css'
-import App from './App'
+import '@fontsource-variable/inter'
+import '@fontsource/dm-mono/latin-400.css'
 import './styles.css'
+import App from './App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+if (import.meta.env.PROD && location.hostname === 'pluhs.github.io') {
+  const beacon = document.createElement('script')
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  beacon.dataset.cfBeacon = '{"token":"08032db301de4d9386ca91a2079f2af4"}'
+  document.head.append(beacon)
+}

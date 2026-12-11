@@ -1,0 +1,221 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Arrow } from './Icons'
+import { AtlasGallery } from './AtlasGallery'
+import { AeroDemo, AsyncraDemo } from './Demos'
+import './work.css'
+
+const atlasURL = import.meta.env.VITE_ATLASML_WEBSITE_URL?.trim()
+const assets = import.meta.env.BASE_URL
+
+const projects = [
+  {
+    id: 'atlasml',
+    name: 'AtlasML',
+    icon: 'atlasml-icon.webp',
+    media: <AtlasGallery />,
+    description: (
+      <>
+        <p>I’m building a desktop app for training machine learning models on tabular data.</p>
+        <p>You can trace a prediction back to the model, cleaning steps, and dataset that produced it. Everything stays on your machine unless you export it.</p>
+      </>
+    ),
+    stack: ['Electron', 'React', 'Spring Boot', 'PostgreSQL', 'Python', 'XGBoost', 'LightGBM', 'CatBoost'],
+    action: atlasURL
+      ? <a href={atlasURL} target="_blank" rel="noreferrer">Visit AtlasML <Arrow /></a>
+      : <span className="project-status">Website in progress</span>,
+  },
+  {
+    id: 'asyncra',
+    name: 'Asyncra',
+    media: <AsyncraDemo />,
+    description: (
+      <>
+        <p>If a worker crashes halfway through a job, how can another worker finish it safely?</p>
+        <p>I built a Postgres job runner to find out. Workers renew a lease while they work. When a lease expires, the queue can retry the job and guard against duplicate completion.</p>
+        <p><strong>874 jobs per second</strong> was the median in a local benchmark with 76,000 jobs and 16 workers.</p>
+      </>
+    ),
+    stack: ['Spring Boot', 'PostgreSQL', 'TypeScript', 'React', 'SSE'],
+    action: <a href="https://asyncra.vercel.app" target="_blank" rel="noreferrer">Open live console <Arrow /></a>,
+  },
+  {
+    id: 'aeroml',
+    name: 'AeroML',
+    icon: 'aeroml-logo.png',
+    media: <AeroDemo />,
+    description: (
+      <>
+        <p>I co-led a team of more than ten engineers on a desktop machine learning app for a Pratt &amp; Whitney Canada manufacturing use case.</p>
+        <p>Our model reduced mean absolute error by <strong>38.2%</strong> against the internal baseline. The workflow cut model development time from weeks to minutes.</p>
+        <p>This capstone led me to build <a href="#atlasml">AtlasML</a>.</p>
+      </>
+    ),
+    stack: ['FastAPI', 'Python', 'React', 'Electron', 'DuckDB', 'PyArrow', 'SQLite'],
+    action: <Contributions />,
+  },
+  {
+    id: 'sgtv',
+    name: 'SGTV App',
+    media: (
+      <div className="sgtv-art">
+        <img src={`${assets}sgtv.webp`} alt="Illustrated Secret Garden TV character" width="1000" height="1000" />
+      </div>
+    ),
+    description: (
+      <>
+        <p>I’m the volunteer technical lead for Secret Garden TV’s children’s streaming app.</p>
+        <p>We’re exploring ways for children to interact with the characters and stories they see on screen. I’m working with the team to define what we need for video playback, authentication, and cloud infrastructure.</p>
+      </>
+    ),
+    stack: ['Product direction', 'Cloud architecture', 'Video streaming', 'Full-stack delivery'],
+    action: <span className="project-status">In development</span>,
+  },
+]
+
+const contributions = [
+  ['Background jobs', 'I built a job registry and notifications so training progress survived page changes and refreshes.'],
+  ['Delivery pipeline', 'I set up Dockerfiles, Compose, and local and Codespaces connectivity. I consolidated CI workflows and automated quality and security checks.'],
+  ['Desktop app', 'I worked on Electron startup, backend health checks, installer reliability, offline behaviour, and error messages.'],
+  ['Data ingestion', 'I helped optimize DuckDB imports with streaming, progress updates, size limits, and direct local file access with a browser fallback.'],
+  ['Model history', 'I integrated training with MLflow and built tools to review models and either continue a training history or start a new branch.'],
+  ['Portable workspaces', 'I packaged experiment artifacts with workspace exports, moved large exports into background jobs, and added downloadable AI critique notebooks.'],
+  ['Release quality', 'I integrated SonarCloud and Codecov, raised backend coverage to 90%, and improved secret scanning and checks for inference and caching errors.'],
+]
+
+function Contributions() {
+  return (
+    <details className="contributions">
+      <summary>My contributions <span className="plus" aria-hidden="true" /></summary>
+      <ul>
+        {contributions.map(([name, detail]) => <li key={name}><strong>{name}</strong>{detail}</li>)}
+      </ul>
+    </details>
+  )
+}
+
+function Stack({ items }: { items: string[] }) {
+  return (
+    <ul className="stack" aria-label="Tools and areas of work">
+      {items.map(item => <li key={item}>{item}</li>)}
+    </ul>
+  )
+}
+
+function projectFromHash() {
+  return projects.findIndex(project => project.id === location.hash.slice(1))
+}
+
+export function Work() {
+  const [active, setActive] = useState(() => Math.max(0, projectFromHash()))
+  const tablist = useRef<HTMLDivElement>(null)
+  const project = projects[active]
+
+  useEffect(() => {
+    function followHash() {
+      const index = projectFromHash()
+      if (index !== -1) setActive(index)
+      else if (location.hash === '#work' || !location.hash) setActive(0)
+    }
+    window.addEventListener('hashchange', followHash)
+    return () => window.removeEventListener('hashchange', followHash)
+  }, [])
+
+  function choose(index: number) {
+    const next = (index + projects.length) % projects.length
+    const hash = '#' + projects[next].id
+    if (hash !== location.hash) history.pushState(null, '', hash)
+    setActive(next)
+    const tabs = tablist.current
+    // Reveal the result when the user reaches the controls at the bottom of a screen.
+    if (tabs && tabs.getBoundingClientRect().bottom > window.innerHeight * .5) {
+      document.getElementById('work')?.scrollIntoView()
+    }
+  }
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+    if (!keys.includes(event.key)) return
+    event.preventDefault()
+    const last = projects.length - 1
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? last
+      : (index + (event.key === 'ArrowRight' ? 1 : -1) + projects.length) % projects.length
+    tablist.current?.querySelectorAll('button')[next].focus()
+    choose(next)
+  }
+
+  return (
+    <section className="shell section work" id="work" aria-labelledby="work-heading">
+      {projects.map(item => <span className="project-anchor" key={item.id} id={item.id} />)}
+      <div className="work-heading">
+        <h2 id="work-heading">Selected work<sup>(0{projects.length})</sup></h2>
+        <button aria-label="Previous project" onClick={() => choose(active - 1)}><Arrow direction="left" /></button>
+        <button aria-label="Next project" onClick={() => choose(active + 1)}><Arrow direction="right" /></button>
+      </div>
+      <div className="tabs" role="tablist" ref={tablist} aria-label="Selected projects">
+        {projects.map((item, index) => (
+          <button key={item.id} id={`tab-${item.id}`} role="tab"
+            aria-controls="project-panel" aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => choose(index)} onKeyDown={event => navigate(event, index)}>
+            <span>0{index + 1}</span>{item.name}
+          </button>
+        ))}
+      </div>
+      <div key={project.id} role="tabpanel" tabIndex={0} id="project-panel"
+        aria-labelledby={`tab-${project.id}`} className="project">
+        {project.media}
+        <div className="project-info">
+          <h3>
+            {project.icon && <img src={assets + project.icon} alt="" />}
+            {project.name}
+          </h3>
+          {project.description}
+          <Stack items={project.stack} />
+          {project.action}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const moreProjects = [
+  {
+    name: 'ConUMaps',
+    label: 'Campus navigation',
+    description: 'My team at Concordia built a campus app that connects indoor and outdoor routes, shuttle data, calendars, and multi-stop planning. After the course I kept refining the routing, simplifying the architecture, and making the app easier to run.',
+    stack: ['React Native', 'Expo', 'Flask', 'Mapbox', 'Google Calendar'],
+  },
+  {
+    name: 'SEED',
+    label: 'Job search tools',
+    description: 'I started SEED, formerly MapleLaunch, to find job openings, score their fit, tailor application documents, and track applications in one place. Development is paused.',
+    stack: ['Next.js', 'Spring Boot', 'Supabase', 'Python', 'Electron'],
+  },
+  {
+    name: 'YTtoMedia',
+    label: 'Desktop media utility',
+    description: 'My YouTube downloader checks available audio and video formats, queues multiple downloads, and reports their progress. I bundled yt-dlp and FFmpeg so the app runs on macOS and Windows without extra setup.',
+    stack: ['Electron', 'Node.js', 'yt-dlp', 'FFmpeg', 'GitHub Actions'],
+  },
+]
+
+export function MoreProjects() {
+  return (
+    <section className="shell section more" id="more-projects" aria-labelledby="more-heading">
+      <h2 id="more-heading">More projects</h2>
+      {moreProjects.map(item => (
+        <details key={item.name}>
+          <summary>
+            <strong>{item.name}</strong>
+            <span>{item.label}</span>
+            <span className="plus" aria-hidden="true" />
+          </summary>
+          <div>
+            <p>{item.description}</p>
+            <Stack items={item.stack} />
+          </div>
+        </details>
+      ))}
+    </section>
+  )
+}
