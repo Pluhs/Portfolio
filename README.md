@@ -12,12 +12,17 @@ npm install
 npm run dev
 ```
 
-Open `/Portfolio/` for Test 2 or `/Portfolio/?test=1` for Test 1. Both URLs support the same
-project links. The saved Test 1 branch is `codex/test-1`.
+| Version | Preview path | Local branch |
+| --- | --- | --- |
+| Test 3 · Rainy studio | `/Portfolio/` | `codex/test-3` |
+| Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
+| Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
 
-In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space also
-work when the astronaut has focus. The pause button remembers your preference in this
-browser. A system preference for reduced motion starts the page paused.
+Test 3 has three interactive objects. Switch the desk lamp, tap the monitor to see the
+Montréal clock, or pet the cat. The speaker plays synthesized rain only when enabled.
+In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
+on the focused controls. The pause preference is stored in the browser. Both animated
+versions start paused when the system requests reduced motion.
 
 ## Production build
 

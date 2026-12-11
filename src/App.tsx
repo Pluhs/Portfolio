@@ -1,35 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { MontrealTime } from './MontrealTime'
 import { Arrow, Star } from './Icons'
 import { Portrait } from './Portrait'
 import { Experience } from './Experience'
 import { Work, MoreProjects } from './Work'
 import { AdventureIntro, MotionToggle, useMotion } from './Adventure'
+import { StudioWindow } from './Studio'
+import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
-const classic = new URLSearchParams(location.search).get('test') === '1'
-const timeFormat = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Toronto',
-  hourCycle: 'h23',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  timeZoneName: 'short',
-})
+const test = new URLSearchParams(location.search).get('test')
+const classic = test === '1'
+const studio = !classic && test !== '2'
 
 function MontrealClock() {
-  const [time, setTime] = useState(() => new Date())
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setTime(new Date()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
-
   return (
     <span className="local-time">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="12" cy="12" r="10" /><path d="M12 5v7l5 2" />
       </svg>
-      <time dateTime={time.toISOString()}>{timeFormat.format(time)}</time>
+      <MontrealTime />
     </span>
   )
 }
@@ -112,7 +102,7 @@ function Intro() {
   )
 }
 
-function Contact() {
+function Contact({ children }: { children?: ReactNode }) {
   const [message, setMessage] = useState('')
   useEffect(() => {
     if (!message) return
@@ -131,6 +121,7 @@ function Contact() {
 
   return (
     <footer id="contact">
+      {children}
       <div className="shell">
         <div className="contact-main">
           <div>
@@ -162,7 +153,7 @@ function Contact() {
 }
 
 export default function App() {
-  const [paused, toggleMotion] = useMotion(classic)
+  const [paused, toggleMotion] = useMotion(classic, studio)
   useEffect(() => {
     // Resolve incoming project links after React has added the matching anchors.
     if (location.hash && !window.scrollY) {
@@ -171,18 +162,19 @@ export default function App() {
   }, [])
 
   return (
-    <div id="top" className={classic ? undefined : 'expedition'} data-paused={classic ? undefined : paused}>
+    <div id="top" className={classic ? undefined : studio ? 'expedition studio' : 'expedition'} data-paused={classic ? undefined : paused}>
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Header>
+        {studio && <RainSound />}
         {!classic && <MotionToggle paused={paused} toggle={toggleMotion} />}
       </Header>
       <main>
-        {classic ? <Intro /> : <AdventureIntro paused={paused}><Socials /></AdventureIntro>}
+        {classic ? <Intro /> : <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>}
         <Work />
         <MoreProjects />
         <Experience />
       </main>
-      <Contact />
+      <Contact>{studio && <StudioWindow paused={paused} />}</Contact>
     </div>
   )
 }

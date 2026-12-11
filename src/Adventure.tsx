@@ -2,10 +2,11 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Arrow } from './Icons'
 import { Starfield } from './Starfield'
 import { Explorer } from './Explorer'
+import { StudioScene } from './Studio'
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-export function useMotion(classic: boolean) {
+export function useMotion(classic: boolean, studio: boolean) {
   const [paused, setPaused] = useState(() => {
     if (classic || reduceMotion.matches) return true
     try { return localStorage.getItem('portfolio:pause') === 'true' } catch { return false }
@@ -16,13 +17,14 @@ export function useMotion(classic: boolean) {
       document.title = 'Test 1 · Mohammed Al Assad — Software Engineer'
       return
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090e30')
+    if (!studio) document.title = 'Test 2 · Mohammed Al Assad — Software Engineer'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', studio ? '#07191b' : '#090e30')
     const onChange = () => {
       if (reduceMotion.matches) setPaused(true)
     }
     reduceMotion.addEventListener('change', onChange)
     return () => reduceMotion.removeEventListener('change', onChange)
-  }, [classic])
+  }, [classic, studio])
 
   useEffect(() => {
     if (classic || paused) return
@@ -36,7 +38,7 @@ export function useMotion(classic: boolean) {
       }
     })
     const sections = document.querySelectorAll(
-      '.work-heading, .tabs, .more, #experience-heading, .experience-entries li, .contact-main',
+      '.work-heading, .tabs, .more, #experience-heading, .experience-entries li, .contact-main, .studio .more details',
     )
     for (const element of sections) {
       element.classList.add('rising')
@@ -67,14 +69,20 @@ export function MotionToggle({ paused, toggle }: { paused: boolean, toggle: () =
   )
 }
 
-export function AdventureIntro({ paused, children }: { paused: boolean, children: ReactNode }) {
+type IntroProps = { studio: boolean, paused: boolean, children: ReactNode }
+
+export function AdventureIntro({ studio, paused, children }: IntroProps) {
   return (
-    <section className="launch" aria-labelledby="name">
-      <img className="city" fetchPriority="high" src={`${import.meta.env.BASE_URL}montreal-dusk.webp`} alt="" />
-      <Starfield paused={paused} />
+    <section className={studio ? 'studio-intro' : 'launch'} aria-labelledby="name">
+      {!studio && (
+        <>
+          <img className="city" fetchPriority="high" src={`${import.meta.env.BASE_URL}montreal-dusk.webp`} alt="" />
+          <Starfield paused={paused} />
+        </>
+      )}
       <div className="shell flight-deck">
         <h1 id="name"><span>Mohammed</span>{' '}<span>Al Assad.</span></h1>
-        <Explorer paused={paused} />
+        {!studio && <Explorer paused={paused} />}
         <div className="bio">
           <img src={`${import.meta.env.BASE_URL}mohammed-graduation.jpg`} alt="Mohammed Al Assad in his Concordia graduation gown" />
           <p>DevOps Developer at <a href="#experience">Ericsson</a></p>
@@ -85,6 +93,7 @@ export function AdventureIntro({ paused, children }: { paused: boolean, children
           {children}
         </div>
       </div>
+      {studio && <StudioScene paused={paused} />}
       <a className="descend" href="#work" aria-label="Scroll to projects">
         <svg viewBox="0 0 12 7" fill="currentColor" aria-hidden="true">
           <path d="M0 0h2v1h1v1h1v1h1v1h2V3h1V2h1V1h1V0h2v2h-1v1h-1v1H9v1H8v1H7v1H5V6H4V5H3V4H2V3H1V2H0Z" />

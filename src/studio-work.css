@@ -1,0 +1,317 @@
+/* Project switcher */
+.studio :is(.work, .more, #experience) {
+  --rule: #75c8a9;
+  padding-top: clamp(24px, 2.6vw, 42px);
+}
+
+.studio .work-heading h2 {
+  font-size: min(8.5vw, 8.25rem);
+  line-height: .84;
+}
+
+.studio .work-heading sup {
+  flex: none;
+  margin-left: .21em;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+}
+
+.studio .work-heading button {
+  border: 0;
+  width: clamp(44px, 6.4vw, 96px);
+  color: var(--cream);
+  font-size: clamp(23px, 3.6vw, 52px);
+}
+
+.studio .work-heading button:last-child { margin-right: -1%; }
+.studio .work-heading .arrow { stroke-width: 2.4; }
+.studio .tabs {
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0;
+  margin: 0 0 clamp(22px, 3vw, 48px);
+}
+
+.studio .tabs button {
+  color: var(--cream);
+  padding: .38em 1.32em .38em .48em;
+  font-size: min(2.38vw, 2.15rem);
+  text-shadow: .025em 0 currentColor;
+  transition: color .2s, translate .2s;
+}
+
+.studio .tabs button[aria-selected=false]:hover { translate: 0 -2px; }
+.studio .tabs button:active { translate: 0 1px; }
+.studio .tabs [aria-selected=true]::before {
+  width: 100%;
+  height: clamp(3px, .45vw, 6px);
+  bottom: -3px;
+  transform-origin: left;
+  animation: studio-wipe .28s steps(14);
+}
+
+.studio .tabs [aria-selected=true]::after {
+  inset: calc(50% - .48em) .4em auto auto;
+  width: .46em;
+  height: .96em;
+  box-shadow: none;
+  background: currentColor;
+  animation: studio-caret 1.1s steps(1) infinite;
+}
+
+.studio .project { animation: none; }
+.studio .project-info,
+.studio .more details div {
+  font-size: clamp(1rem, 1.81vw, 1.6rem);
+  line-height: 1.27;
+}
+
+.studio .project-info h3 {
+  font-size: clamp(3.6rem, 8.95vw, 8.45rem);
+  line-height: .81;
+  text-shadow: .04em .045em #165841;
+}
+
+.studio .project-info > * + * { margin-top: .6em; }
+.studio .stack {
+  font-size: clamp(.9rem, 1.63vw, 1.4rem);
+  line-height: 1.25;
+  color: var(--mint);
+  gap: 0 .55em;
+}
+.studio .stack li:not(:last-child)::after { content: ','; margin-left: 0; }
+.studio .project-status { font: inherit; color: inherit; }
+.studio .project-status::before { display: none; }
+
+/* The title bar sits outside the screenshot's content area. */
+.studio :is(.gallery-stage, .queue-demo, .aero-demo, .sgtv-art) {
+  --bar: clamp(30px, 3.2vw, 48px);
+  --light: calc(var(--bar) * .18);
+  padding-top: calc(var(--bar) + 3%);
+  border: 2px solid #318665;
+  border-radius: 7px;
+  background: #092524;
+  box-shadow: 0 5px #16493d, 0 8px 18px #030f1180;
+}
+
+.studio :is(.gallery-stage, .queue-demo, .aero-demo, .sgtv-art)::before {
+  inset: 0 0 auto;
+  height: var(--bar);
+  border-radius: 5px 5px 0 0;
+  background:
+    radial-gradient(circle at calc(var(--bar) * .6) 50%, #ff6058 var(--light), transparent calc(var(--light) + 1px)),
+    radial-gradient(circle at calc(var(--bar) * 1.16) 50%, #ffc443 var(--light), transparent calc(var(--light) + 1px)),
+    radial-gradient(circle at calc(var(--bar) * 1.72) 50%, #36d877 var(--light), transparent calc(var(--light) + 1px)),
+    linear-gradient(105deg, #164c3b, #0e322f);
+}
+
+.studio :is(.queue-demo, .aero-demo, .sgtv-art)::after { content: none; }
+.studio .gallery .gallery-stage {
+  overflow: hidden;
+  aspect-ratio: 1.47;
+  padding: var(--bar) 4px 4px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.studio .gallery-stage::after {
+  content: 'AtlasML' / '';
+  inset: 0 auto auto calc(var(--bar) * 2.7);
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  background: url('/atlasml-icon.webp') left center / 1.26em no-repeat;
+  padding-left: 1.72em;
+  font-size: calc(var(--bar) * .47);
+  font-weight: 580;
+  color: var(--paper);
+}
+.studio .gallery-stage svg {
+  inset: 0 .45em auto auto;
+  background: none;
+  width: var(--bar);
+  padding: calc(var(--bar) * .19);
+  transition: scale .22s, color .22s;
+}
+.studio .gallery-stage img {
+  border-radius: 3px;
+  animation: studio-slide .34s cubic-bezier(.2,.7,.2,1);
+}
+.studio .gallery-stage:hover img { transform: none; }
+.studio .gallery-stage:is(:hover, :focus-visible) {
+  border-color: var(--mint);
+  box-shadow: 0 5px #21694f, 0 0 20px #71ffd025;
+}
+.studio .gallery-stage:is(:hover, :focus-visible) svg { scale: 1.15; }
+.studio .gallery-bar,
+.studio .gallery-bar button { color: var(--cream); }
+.studio .gallery-bar {
+  font-size: clamp(.85rem, 1.53vw, 1.33rem);
+  padding: .25em 6% 0;
+}
+.studio .gallery-bar .arrow { width: 1.25em; height: 1.25em; stroke-width: 2.3; }
+.studio .lightbox::backdrop { background: rgb(3 17 18 / 98%); }
+
+/* Stagger the new project's copy without replaying the surrounding sections. */
+.studio .project > :first-child { animation: studio-window .32s ease-out; }
+.studio .project-info > * { animation: studio-rise .32s ease-out .18s backwards; }
+.studio .project-info > h3 { animation-delay: 0s; }
+.studio .project-info > p:first-of-type { animation-delay: .06s; }
+.studio .project-info > p + p { animation-delay: .11s; }
+.studio .project-info > :last-child { animation-delay: .23s; }
+
+/* Each worker state has its own short response. */
+.studio :is(.queue-demo__result button, .aero-demo__play) { box-shadow: 0 3px #287b59; }
+.studio .queue-demo__path div:last-child { transition: color .2s; }
+.studio .queue-demo[data-phase=Offline] .queue-demo__path div:last-child {
+  animation: studio-offline .34s steps(6);
+}
+.studio .queue-demo[data-phase=Retrying] .queue-demo__path div:last-child svg {
+  animation: studio-retry .9s ease-out 2;
+}
+.studio .queue-demo[data-phase=Recovered] .queue-demo__path div:last-child path {
+  stroke-dasharray: 40;
+  animation: studio-check .45s ease-out;
+}
+
+.studio .aero-demo__steps button {
+  position: relative;
+  border-color: transparent;
+  transition: color .18s, background-color .18s;
+}
+.studio .aero-demo__steps button:hover { background: #76f8c211; }
+.studio .aero-demo__steps button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3px;
+  background: currentColor;
+  transform-origin: left;
+  animation: studio-wipe .22s ease-out;
+}
+/* Automatic playback advances every 2.5 seconds. */
+.studio .aero-demo:has(.aero-demo__play:disabled) button[aria-pressed=true]::after {
+  animation: studio-wipe 2.5s linear;
+}
+.studio .sgtv-art img { transition: transform .38s ease-out; }
+.studio .sgtv-art:hover img { transform: rotate(-3deg) scale(1.04); }
+
+/* Project and experience lists */
+.studio .more h2,
+.studio #experience-heading {
+  font-size: clamp(2.7rem, 6.25vw, 6.05rem);
+  line-height: .9;
+  margin-bottom: 0;
+}
+.studio :is(.more, #experience) h2::after {
+  align-self: center;
+  margin: .14em 0 0 .29em;
+}
+.studio .more summary {
+  grid-template-columns: 1.6em 1fr auto;
+  gap: .85em;
+  padding: .42em .7em;
+  font-size: clamp(.85rem, 1.57vw, 1.28rem);
+}
+.studio .more summary strong {
+  font-size: 1.39em;
+  transition: translate .2s, color .2s;
+}
+.studio .more summary .plus {
+  grid-area: 1 / 1;
+  place-self: center;
+  color: var(--mint);
+}
+.studio .more summary:is(:hover, :focus-visible) strong { translate: .18em 0; }
+.studio .more details div { margin-left: 2.75em; }
+
+.studio .experience-entries {
+  --company-width: 26.5%;
+  --row-gap: clamp(12px, 1.22vw, 20px);
+  font-size: clamp(.93rem, 1.49vw, 1.3rem);
+  margin-top: .25em;
+}
+.studio .experience-company { gap: .86em; }
+.studio .experience-company :is(img, svg) {
+  width: clamp(32px, 4.25vw, 60px);
+  transition: transform .25s ease;
+}
+.studio .experience-company strong { font-size: 1.34em; }
+.studio .experience-role strong { font-weight: 670; }
+.studio .experience-role::before {
+  border-left: 2px solid var(--rule);
+  height: 2.3em;
+  top: calc(50% - 1.15em);
+  transition: scale .24s, border-color .24s;
+}
+.studio .experience-dates {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+.studio .experience-toggle { color: var(--mint); }
+.studio .experience-toggle::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 2px;
+  margin: auto;
+  background: currentColor;
+  transition: rotate .22s;
+}
+.studio details[open] .experience-toggle::before { rotate: 90deg; }
+.studio .experience-row { transition: color .2s; }
+.studio .experience-row:is(:hover, :focus-visible) .experience-role::before {
+  scale: 1 1.32;
+  border-color: var(--mint);
+}
+.studio .experience-row:is(:hover, :focus-visible) .experience-company :is(img, svg) {
+  transform: translateY(-2px) scale(1.07);
+}
+
+/* Other browsers keep the native disclosure and its existing fade. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .studio[data-paused=false] .section details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    block-size: 0;
+    transition: block-size .26s ease, content-visibility .26s allow-discrete;
+  }
+  .studio[data-paused=false] .section details[open]::details-content { block-size: auto; }
+}
+
+@keyframes studio-caret { 60% { opacity: 0; } }
+@keyframes studio-wipe { from { transform: scaleX(0); } }
+@keyframes studio-window { from { opacity: .3; transform: translateY(10px) scale(.98); } }
+@keyframes studio-rise { from { opacity: .12; translate: 0 .5rem; } }
+@keyframes studio-slide { from { opacity: .3; translate: 6% 0; } }
+@keyframes studio-offline {
+  25%, 65% { translate: -4px 0; }
+  45%, 80% { translate: 4px 0; }
+}
+@keyframes studio-retry {
+  from { box-shadow: 0 0 0 0 #76f8c280; }
+  to { box-shadow: 0 0 0 12px #76f8c200; }
+}
+@keyframes studio-check { from { stroke-dashoffset: 40; } }
+
+@media (max-width: 740px) {
+  .studio .work-heading h2 { font-size: min(9.35vw, 4rem); }
+  .studio .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .studio .tabs button {
+    gap: .2em;
+    padding: .78em 0;
+    font-size: clamp(.72rem, 3.34vw, 1rem);
+  }
+  .studio .tabs [aria-selected=true]::after {
+    inset: .94em auto auto calc(50% + 1em);
+    height: .84em;
+    width: .38em;
+  }
+  .studio .project { gap: 15px; }
+  .studio .gallery-bar { font-size: clamp(.74rem, 3.16vw, 1rem); padding-inline: 0; }
+  .studio .more summary { grid-template-columns: 1.35em 1fr; gap: .3em .75em; padding: .82em .3em; }
+  .studio .more summary .plus { grid-row: 1 / 3; }
+  .studio .more details div { margin-left: 2em; }
+  .studio .experience-company strong { font-size: 1.16em; }
+}
