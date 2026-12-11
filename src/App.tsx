@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Arrow, Star } from './Icons'
 import { Portrait } from './Portrait'
 import { Experience } from './Experience'
 import { Work, MoreProjects } from './Work'
+import { AdventureIntro, MotionToggle, useMotion } from './Adventure'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
+const classic = new URLSearchParams(location.search).get('test') === '1'
 const timeFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Toronto',
   hourCycle: 'h23',
@@ -32,7 +34,7 @@ function MontrealClock() {
   )
 }
 
-function Header() {
+function Header({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -80,6 +82,7 @@ function Header() {
         <a href="#experience">Experience</a>
         <a className="pill" href={`mailto:${EMAIL}`}>Let’s talk <Arrow /></a>
       </nav>
+      {children}
     </header>
   )
 }
@@ -159,12 +162,22 @@ function Contact() {
 }
 
 export default function App() {
+  const [paused, toggleMotion] = useMotion(classic)
+  useEffect(() => {
+    // Resolve incoming project links after React has added the matching anchors.
+    if (location.hash && !window.scrollY) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
+
   return (
-    <div id="top">
+    <div id="top" className={classic ? undefined : 'expedition'} data-paused={classic ? undefined : paused}>
       <a className="skip-link" href="#work">Skip to selected work</a>
-      <Header />
+      <Header>
+        {!classic && <MotionToggle paused={paused} toggle={toggleMotion} />}
+      </Header>
       <main>
-        <Intro />
+        {classic ? <Intro /> : <AdventureIntro paused={paused}><Socials /></AdventureIntro>}
         <Work />
         <MoreProjects />
         <Experience />

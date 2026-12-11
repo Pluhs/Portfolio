@@ -4,6 +4,9 @@ import '@fontsource-variable/inter'
 import '@fontsource/dm-mono/latin-400.css'
 import './styles.css'
 import App from './App'
+import '@fontsource/jersey-10/latin-400.css'
+import './expedition.css'
+import './night-work.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

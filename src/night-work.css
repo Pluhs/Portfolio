@@ -1,0 +1,324 @@
+/* The three sections share a baseline rule and pixel lettering. */
+.expedition :is(.work, .more, #experience) {
+  --rule: #928ec2;
+  border-top: 0;
+  padding-block: clamp(30px, 3.5vw, 56px) 0;
+}
+
+.expedition :is(.work, .more, #experience) :focus-visible {
+  outline-color: var(--gold);
+}
+
+.expedition .work-heading h2,
+.expedition .more h2,
+.expedition #experience-heading,
+.expedition .project-info h3 {
+  font: 400 clamp(2.6rem, 5.2vw, 5rem)/.95 var(--pixel);
+  letter-spacing: 0;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+}
+
+.expedition :is(.more, #experience) h2::after {
+  content: '';
+  flex: 1;
+  align-self: end;
+  margin: 0 0 .16em .4em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.expedition .work-heading { gap: 0; align-items: stretch; }
+.expedition .work-heading h2 {
+  font-size: clamp(2.45rem, 5.6vw, 5.5rem);
+  flex: 1;
+}
+
+.expedition .work-heading sup {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: 0 0 0 .35em;
+  color: var(--gold);
+  font: .45em var(--mono);
+  border-bottom: 1px solid var(--rule);
+}
+
+.expedition .work-heading button {
+  background: none;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  width: clamp(44px, 5.35vw, 78px);
+  font-size: clamp(22px, 2.5vw, 36px);
+  aspect-ratio: auto;
+  min-height: 44px;
+}
+
+.expedition .tabs {
+  margin: .65rem 0 clamp(28px, 3.25vw, 50px);
+  border-color: var(--rule);
+}
+
+.expedition .tabs button {
+  position: relative;
+  border: 0;
+  margin: 0;
+  min-height: 44px;
+  color: var(--lavender);
+  font: clamp(.95rem, 1.73vw, 1.55rem)/1.25 var(--mono);
+  letter-spacing: -.03em;
+  padding: .6em;
+}
+
+.expedition .tabs span { font-size: 1em; }
+.expedition .tabs button[aria-selected=true],
+.expedition .tabs button:is(:hover, :focus-visible),
+.expedition .work-heading button:is(:hover, :focus-visible),
+.expedition .gallery button:is(:hover, :focus-visible),
+.expedition .project-info a,
+.expedition .project-info strong,
+.expedition .contributions summary,
+.expedition .project-status {
+  color: var(--gold);
+}
+
+.expedition .tabs [aria-selected=true]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: min(100%, 7.8em);
+  height: 3px;
+  background: currentColor;
+}
+
+/* A seven-pixel star sits astride the active tab's rule. */
+.expedition .tabs [aria-selected=true]::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 3em;
+  width: 3px;
+  height: 3px;
+  background: var(--cream);
+  box-shadow:
+    0 -9px, 0 -6px, 0 -3px, 0 3px, 0 6px, 0 9px,
+    -6px 0, -3px 0, 3px 0, 6px 0,
+    -3px -3px, -3px 3px, 3px -3px, 3px 3px,
+    0 0 10px 1px currentColor;
+  animation: night-glint .34s ease-out;
+}
+
+.expedition .project {
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: clamp(24px, 3.5vw, 54px);
+  animation: night-appear .3s ease-out;
+}
+
+.expedition .project-info,
+.expedition .more details div {
+  font-size: clamp(1rem, 1.5vw, 1.32rem);
+  letter-spacing: -.012em;
+}
+
+.expedition .project-info h3 {
+  font-size: clamp(2.75rem, 5.9vw, 5.6rem);
+  margin: -.07em 0 0;
+}
+
+.expedition .project-info h3 img { display: none; }
+.expedition .project-info > * + * { margin-top: .85em; }
+.expedition .project-status::before { border-color: currentColor; }
+.expedition .stack {
+  gap: .16em .5em;
+  color: var(--lavender);
+  letter-spacing: -.02em;
+}
+.expedition .stack li:not(:last-child)::after { content: '·'; margin-left: .5em; }
+
+/* A common frame for the gallery and all three project demos. */
+.expedition :is(.gallery-stage, .sgtv-art, .queue-demo, .aero-demo) {
+  position: relative;
+  padding: 3%;
+  border: 2px dashed var(--rule);
+  background: linear-gradient(145deg, #1f2148, #111633);
+}
+
+.expedition :is(.gallery-stage, .sgtv-art, .queue-demo, .aero-demo)::before,
+.expedition :is(.gallery-stage, .sgtv-art, .queue-demo, .aero-demo)::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -4px;
+  height: 8px;
+  background:
+    linear-gradient(var(--cream) 0 0) left 2px center / 4px 4px,
+    linear-gradient(var(--cream) 0 0) right 2px center / 4px 4px,
+    linear-gradient(var(--gold) 0 0) left / 8px 100%,
+    linear-gradient(var(--gold) 0 0) right / 8px 100%;
+  background-repeat: no-repeat;
+}
+
+.expedition :is(.gallery-stage, .sgtv-art, .queue-demo, .aero-demo)::before { top: -4px; }
+.expedition :is(.gallery-stage, .sgtv-art, .queue-demo, .aero-demo)::after { bottom: -4px; }
+.expedition :is(.gallery-stage, .sgtv-art) { aspect-ratio: 1.58; }
+.expedition .sgtv-art img { width: auto; max-height: 100%; }
+.expedition .gallery-stage svg {
+  inset: 2% 1.5% auto auto;
+  color: var(--cream);
+  background: var(--night);
+  border-radius: 3px;
+}
+.expedition .gallery-stage:is(:hover, :focus-visible) svg { color: var(--gold); }
+.expedition .gallery button { transition: color .18s; }
+.expedition .gallery-bar {
+  justify-content: space-between;
+  padding-top: .2em;
+  color: var(--lavender);
+}
+.expedition .gallery-bar > span { margin: 0; text-align: center; }
+.expedition .gallery-bar span span { margin-left: .4em; }
+.expedition .gallery-bar button:first-of-type { order: -1; }
+.expedition .gallery-bar button { color: var(--paper); margin: 0; }
+.expedition .lightbox::backdrop { background: rgb(8 11 30 / 98%); }
+
+.expedition .queue-demo { padding: 5%; }
+.expedition .queue-demo:is([data-phase=Online], [data-phase=Retrying]) { --signal: var(--gold); }
+.expedition .queue-demo__path span::before,
+.expedition .queue-demo__header span::before { border-radius: 0; }
+.expedition .aero-demo__steps { border-color: var(--rule); }
+.expedition .aero-demo__steps button:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--gold); }
+
+.expedition :is(.queue-demo__result button, .aero-demo__play) {
+  color: var(--night);
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 3px #a96923;
+  transition: background-color .16s, transform .16s;
+}
+.expedition :is(.queue-demo__result button, .aero-demo__play):is(:hover, :focus-visible) {
+  background: var(--cream);
+}
+.expedition :is(.queue-demo__result button, .aero-demo__play):active { transform: translateY(2px); }
+.expedition :is(.queue-demo__result button, .aero-demo__play):disabled {
+  background: var(--lavender);
+  box-shadow: none;
+}
+
+/* Project and experience disclosures */
+.expedition .more h2 { margin-bottom: .2em; }
+.expedition .more details,
+.expedition .experience-entries > li { border-bottom: 1px solid var(--rule); }
+.expedition .more summary {
+  color: var(--lavender);
+  font-size: clamp(.84rem, 1.33vw, 1.125rem);
+  min-height: 44px;
+  padding: .68em .72em;
+}
+.expedition .more summary strong {
+  color: var(--paper);
+  font-size: 1.3em;
+  font-weight: 570;
+  letter-spacing: -.022em;
+}
+.expedition .plus::after { transition: transform .18s; }
+.expedition .more summary .plus { color: var(--paper); }
+.expedition .more summary:is(:hover, :focus-visible) :is(strong, .plus),
+.expedition .more details[open] summary strong,
+.expedition summary.experience-row:is(:hover, :focus-visible),
+.expedition .experience-entries details[open] summary { color: var(--gold); }
+.expedition .contributions summary:hover { color: var(--cream); }
+
+.expedition .experience-entries {
+  --row-gap: clamp(14px, 1.55vw, 24px);
+  margin-top: .55em;
+  font-size: clamp(.92rem, 1.33vw, 1.14rem);
+}
+.expedition .experience-row { align-items: center; }
+.expedition .experience-company {
+  align-items: center;
+  padding-left: 4%;
+  color: var(--lavender);
+  font-size: .92em;
+}
+.expedition .experience-company :is(img, svg) {
+  width: clamp(30px, 3.35vw, 48px);
+  margin: 0;
+}
+.expedition .experience-company img:not([src$="sgtv.webp"]) { filter: brightness(0) invert(1); }
+.expedition .experience-company strong {
+  color: var(--paper);
+  font-size: 1.15em;
+  letter-spacing: -.02em;
+}
+.expedition .experience-role {
+  position: relative;
+  padding-left: 5%;
+}
+.expedition .experience-role::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - .9em);
+  height: 1.8em;
+  border-left: 1px solid var(--rule);
+}
+.expedition .experience-role strong {
+  font-size: 1.18em;
+  font-weight: 550;
+  letter-spacing: -.018em;
+  line-height: 1.22;
+}
+.expedition .experience-stack {
+  margin-top: 0;
+  color: var(--lavender);
+  font-size: .9em;
+}
+.expedition .experience-dates {
+  justify-content: flex-end;
+  gap: 1em;
+  font-size: 1em;
+  text-transform: uppercase;
+}
+.expedition .experience-entries details p { padding-left: 2.45%; }
+
+.expedition .work-heading button:first-of-type:hover .arrow,
+.expedition .gallery-bar button:first-of-type:hover .arrow { transform: translateX(-15%); }
+.expedition .work-heading button:last-of-type:hover .arrow,
+.expedition .gallery-bar button:last-of-type:hover .arrow { transform: translateX(15%); }
+.expedition .more details[open] > div,
+.expedition .contributions[open] > ul,
+.expedition .experience-entries details[open] > p,
+.expedition .aero-demo__description [aria-hidden=false],
+.expedition .lightbox[open] .lightbox-image { animation: night-appear .24s ease-out; }
+
+@keyframes night-appear {
+  from { opacity: .25; transform: translateY(7px); }
+}
+
+@keyframes night-glint {
+  from { opacity: 0; transform: scale(.4); }
+  65% { transform: scale(1.3); }
+}
+
+@media (max-width: 760px) {
+  .expedition .experience-row { gap: 12px 8px; }
+  .expedition .experience-role::before { display: none; }
+  .expedition .experience-entries details p,
+  .expedition .experience-role,
+  .expedition .experience-company { padding-left: 0; }
+  .expedition .experience-dates { font-size: clamp(.69rem, 3vw, .85rem); }
+}
+
+@media (max-width: 740px) {
+  .expedition .work-heading h2 { font-size: min(9.3vw, 3.25rem); }
+  .expedition .tabs button { padding: .55em 0 .8em; font-size: clamp(.72rem, 3.32vw, 1rem); }
+  .expedition .tabs span { font-size: .9em; }
+  .expedition .tabs [aria-selected=true]::after { left: calc(50% - 1.5px); }
+  .expedition .project { grid-template-columns: minmax(0, 1fr); }
+  .expedition .gallery-bar { font-size: clamp(.75rem, 3vw, .94rem); }
+  .expedition .more summary { padding: .95em .32em; }
+  .expedition .more summary .plus { width: 16px; height: 16px; }
+}

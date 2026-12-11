@@ -12,6 +12,13 @@ npm install
 npm run dev
 ```
 
+Open `/Portfolio/` for Test 2 or `/Portfolio/?test=1` for Test 1. Both URLs support the same
+project links. The saved Test 1 branch is `codex/test-1`.
+
+In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space also
+work when the astronaut has focus. The pause button remembers your preference in this
+browser. A system preference for reduced motion starts the page paused.
+
 ## Production build
 
 ```bash
