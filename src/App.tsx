@@ -9,9 +9,9 @@ import { StudioWindow } from './Studio'
 import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
-const test = new URLSearchParams(location.search).get('test')
-const classic = test === '1'
-const studio = !classic && test !== '2'
+const preview = new URLSearchParams(location.search).get('test')
+const test = preview === '1' || preview === '2' || preview === '3' ? preview : '4'
+const theme = { 1: undefined, 2: 'expedition', 3: 'expedition studio', 4: 'edition' }[test]
 
 function MontrealClock() {
   return (
@@ -86,13 +86,20 @@ function Socials() {
   )
 }
 
-function Intro() {
+function lettering(word: string) {
+  if (test !== '4') return word
+  return Array.from(word, (letter, index) => <i key={index}>{letter}</i>)
+}
+
+function Intro({ paused }: { paused: boolean }) {
   return (
     <section className="shell intro" aria-labelledby="name">
-      <h1 id="name">Mohammed<br />Al Assad<span aria-hidden="true">.</span></h1>
-      <Portrait />
+      <h1 id="name" aria-label="Mohammed Al Assad">
+        <b>{lettering('Mohammed')}</b><br /><b>{lettering('Al Assad')}<span aria-hidden="true">.</span></b>
+      </h1>
+      <Portrait interactive={test === '4'} paused={paused} />
       <p>DevOps Developer at <a href="#experience">Ericsson<svg viewBox="0 0 140 12" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M1 8Q68 -1 138 5Q70 1 13 11" stroke="currentColor" fill="none" strokeWidth="2.5" />
+        <path pathLength="1" d="M1 8Q68 -1 138 5Q70 1 13 11" stroke="currentColor" fill="none" strokeWidth="2.5" />
       </svg></a>. I build backend systems and desktop tools for training machine learning models.</p>
       <div className="intro-links">
         <a className="pill" href="#work">View work <Arrow direction="down" /></a>
@@ -153,7 +160,7 @@ function Contact({ children }: { children?: ReactNode }) {
 }
 
 export default function App() {
-  const [paused, toggleMotion] = useMotion(classic, studio)
+  const [paused, toggleMotion] = useMotion(test)
   useEffect(() => {
     // Resolve incoming project links after React has added the matching anchors.
     if (location.hash && !window.scrollY) {
@@ -162,19 +169,20 @@ export default function App() {
   }, [])
 
   return (
-    <div id="top" className={classic ? undefined : studio ? 'expedition studio' : 'expedition'} data-paused={classic ? undefined : paused}>
+    <div id="top" className={theme} data-paused={test === '1' ? undefined : paused}>
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Header>
-        {studio && <RainSound />}
-        {!classic && <MotionToggle paused={paused} toggle={toggleMotion} />}
+        {test === '3' && <RainSound />}
+        {test !== '1' && <MotionToggle paused={paused} toggle={toggleMotion} />}
       </Header>
       <main>
-        {classic ? <Intro /> : <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>}
+        {test === '1' || test === '4' ? <Intro paused={paused} />
+          : <AdventureIntro studio={test === '3'} paused={paused}><Socials /></AdventureIntro>}
         <Work />
         <MoreProjects />
         <Experience />
       </main>
-      <Contact>{studio && <StudioWindow paused={paused} />}</Contact>
+      <Contact>{test === '3' && <StudioWindow paused={paused} />}</Contact>
     </div>
   )
 }

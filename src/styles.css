@@ -211,6 +211,8 @@ h1 {
   word-spacing: .025em;
 }
 
+.intro h1 b { font-weight: inherit; }
+
 h1 span {
   display: inline-block;
   width: .19em;
@@ -456,10 +458,13 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .satellite { display: none; }
-  .satellite-static { display: block; }
-  *, *::after, *::before {
-    animation: none !important;
-    transition: none !important;
+  /* Test 4 starts paused, but allows playing the animations explicitly. */
+  html:not(:has(.edition[data-paused=false])) {
+    .satellite { display: none; }
+    .satellite-static { display: block; }
+    *, *::after, *::before {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

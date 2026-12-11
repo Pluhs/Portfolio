@@ -9,6 +9,8 @@ import './expedition.css'
 import './night-work.css'
 import './studio.css'
 import './studio-work.css'
+import './edition.css'
+import './edition-work.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

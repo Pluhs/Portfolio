@@ -1,0 +1,170 @@
+/* Keep the original layout, borders and controls as the motion-free fallback. */
+.edition[data-paused="false"] {
+  --edition-settle: cubic-bezier(.2, .76, .22, 1);
+
+  .work-heading.rising.arrived h2,
+  .more.rising.arrived h2,
+  #experience-heading.rising.arrived {
+    animation: edition-register .5s var(--edition-settle);
+  }
+
+  .work-heading.arrived sup {
+    animation: edition-stamp .4s .1s backwards;
+  }
+
+  .tabs.arrived button,
+  .more details.arrived,
+  .experience-entries li.arrived {
+    animation: edition-lift .38s var(--edition-settle) backwards;
+  }
+
+  .tabs.arrived button:nth-child(2),
+  .more details.arrived:nth-of-type(2) { animation-delay: .04s; }
+  .tabs.arrived button:nth-child(3),
+  .more details.arrived:nth-of-type(3) { animation-delay: .08s; }
+  .tabs.arrived button:nth-child(4) { animation-delay: .12s; }
+
+  /* The first panel is observed. Switching projects mounts a new keyed panel. */
+  .project { animation: none; }
+  .project:is(.arrived, :not(.rising)) {
+    > :first-child { animation: edition-sheet .4s var(--edition-settle); }
+    .project-info > * { animation: edition-lift .35s var(--edition-settle) .15s backwards; }
+    .project-info h3 { animation-delay: 0s; }
+    .project-info p:first-of-type { animation-delay: .05s; }
+    .project-info p + p { animation-delay: .1s; }
+    .project-info > :last-child { animation-delay: .19s; }
+    .project-status::before { animation: edition-stamp .4s .26s backwards; }
+  }
+
+  /* Each screenshot gets a fresh image element. Leave the controls still. */
+  .gallery-stage { transition: background-position .32s var(--edition-settle); }
+  .gallery-stage img { animation: edition-proof .32s var(--edition-settle); }
+  .gallery-stage svg { transition: color .2s, scale .2s, translate .2s; }
+  .gallery-stage:is(:hover, :focus-visible) {
+    background-position: 3px -3px;
+    svg { color: var(--blue); scale: 1.06; translate: 2px -2px; }
+  }
+  .lightbox[open]::backdrop { animation: edition-backdrop .22s ease-out; }
+  .lightbox[open] .lightbox-image { animation: edition-sheet .27s var(--edition-settle); }
+
+  .work-heading button,
+  .queue-demo__result button,
+  .aero-demo__play {
+    transition: color .2s, background-color .2s, box-shadow .18s, translate .18s;
+  }
+  .work-heading button:is(:hover, :focus-visible),
+  .aero-demo__play:enabled:hover,
+  .queue-demo__result button:enabled:hover {
+    translate: -2px -2px;
+    box-shadow: 3px 3px var(--blue);
+  }
+  :is(.work-heading, .gallery-bar) button:first-of-type:hover .arrow { translate: -13% 0; }
+  :is(.work-heading, .gallery-bar) button:last-of-type:hover .arrow { translate: 13% 0; }
+  :is(.work-heading, .gallery-bar) .arrow { transition: translate .2s; }
+  .work button:enabled:active:not([role=tab]) {
+    translate: 0 1px;
+    box-shadow: none;
+    transition-duration: .08s;
+  }
+  .tabs span { transition: translate .18s; }
+  .tabs button:is(:hover, :focus-visible) span { translate: 0 -.14em; }
+
+  .aero-demo__description [aria-hidden=false] { animation: edition-lift .27s ease-out; }
+  .queue-demo__path div:last-child { transition: color .2s; }
+  .queue-demo[data-phase=Retrying] .queue-demo__path div:last-child svg {
+    animation: edition-lease .92s ease-out 2;
+  }
+  .queue-demo[data-phase=Recovered] .queue-demo__path div:last-child path {
+    stroke-dasharray: 40;
+    animation: edition-check .38s ease-out;
+  }
+
+  .section summary { transition: color .18s; }
+  .more summary strong,
+  summary.experience-row :is(img, svg) { transition: translate .22s, rotate .22s; }
+  .more summary:is(:hover, :focus-visible) strong { translate: .15em 0; }
+  summary.experience-row:is(:hover, :focus-visible) :is(img, svg) {
+    translate: 0 -2px;
+    rotate: -4deg;
+  }
+  .plus::after { transition: transform .22s; }
+  .experience-toggle::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 100%;
+    margin: auto;
+    background: currentColor;
+    transition: rotate .22s;
+  }
+  details[open] .experience-toggle::before { rotate: 90deg; }
+  .more details[open] > div,
+  .experience-entries details[open] > p,
+  .contributions[open] > ul { animation: edition-lift .25s ease-out; }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .section details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      overflow-clip-margin: var(--row-gap, 0px);
+      block-size: 0;
+      transition: block-size .3s var(--edition-settle), content-visibility .3s allow-discrete;
+    }
+    .section details[open]::details-content { block-size: auto; }
+  }
+
+  /* Slide a single blue rule between grid tracks, keeping the button hit areas fixed. */
+  @supports selector(:has(*)) {
+    .tabs {
+      --tracks: 4;
+      --track-gap: 2%;
+      --rule-size: clamp(.225rem, .423vw, .36rem);
+      --rule-offset: -2px;
+    }
+    @media (max-width: 740px) {
+      .tabs { --track-gap: 0%; --rule-size: 3px; }
+    }
+    .aero-demo__steps {
+      --tracks: 3;
+      --track-gap: 0%;
+      --rule-size: 3px;
+      --rule-offset: -1px;
+    }
+    :is(.tabs, .aero-demo__steps) {
+      position: relative;
+      --index: 0;
+      &:has(> button:nth-child(2):is([aria-selected=true], [aria-pressed=true])) { --index: 1; }
+      &:has(> button:nth-child(3):is([aria-selected=true], [aria-pressed=true])) { --index: 2; }
+      &:has(> button:nth-child(4)[aria-selected=true]) { --index: 3; }
+      > button:is([aria-selected=true], [aria-pressed=true]) { border-bottom-color: transparent; }
+      &::after {
+        --stride: calc((100% + var(--track-gap)) / var(--tracks));
+        --start: calc(var(--stride) * var(--index));
+        --end: calc(100% - var(--start) - var(--stride) + var(--track-gap));
+        content: '';
+        position: absolute;
+        inset: auto 0 var(--rule-offset);
+        pointer-events: none;
+        border-bottom: var(--rule-size) solid var(--blue);
+        clip-path: inset(0 var(--end) 0 var(--start));
+        transition: clip-path .35s var(--edition-settle);
+      }
+    }
+  }
+}
+
+@keyframes edition-register {
+  from { opacity: .65; translate: 0 .16em; text-shadow: -.045em .04em #1047ff80; }
+  65% { text-shadow: .01em -.01em #1047ff30; }
+  to { text-shadow: 0 0 transparent; }
+}
+@keyframes edition-stamp {
+  from { opacity: .25; scale: 1.28; rotate: -8deg; }
+  60% { scale: .94; }
+}
+@keyframes edition-lift { from { opacity: .22; translate: 0 12px; } }
+@keyframes edition-sheet { from { opacity: .35; scale: .98; translate: 0 8px; } }
+@keyframes edition-proof { from { opacity: .5; translate: 3% 0; rotate: .45deg; } }
+@keyframes edition-backdrop { from { opacity: 0; } }
+@keyframes edition-lease { from { box-shadow: 0 0 0 0 #8aaaff80; } to { box-shadow: 0 0 0 10px transparent; } }
+@keyframes edition-check { from { stroke-dashoffset: 40; } }

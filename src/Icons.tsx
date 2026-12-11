@@ -9,7 +9,8 @@ export function Arrow({ direction = 'external' }: { direction?: 'right' | 'left'
 
 export function Star({ x, y, r }: { x: number, y: number, r: number }) {
   return (
-    <path transform={`translate(${x},${y}) scale(${r / 20})`} fill="currentColor"
-      d="M0-20C2-4 4-2 20 0 4 2 2 4 0 20-2 4-4 2-20 0-4-2-2-4 0-20" />
+    <g transform={`translate(${x},${y}) scale(${r / 20})`}>
+      <path fill="currentColor" d="M0-20C2-4 4-2 20 0 4 2 2 4 0 20-2 4-4 2-20 0-4-2-2-4 0-20" />
+    </g>
   )
 }

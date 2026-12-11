@@ -1,0 +1,278 @@
+/* Test 4 uses the paper, type and grid of the original portrait. */
+.edition {
+  --snap: cubic-bezier(.2, .8, .18, 1);
+  --spring: cubic-bezier(.34, 1.62, .55, 1);
+}
+
+.edition .motion-toggle {
+  width: clamp(34px, 2.75vw, 44px);
+  height: auto;
+  flex: none;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 1.25px solid;
+  border-radius: 50%;
+  transition: background .2s, color .2s, rotate .4s var(--spring);
+}
+
+.edition .motion-toggle svg:not(.arrow) { width: .78em; height: .78em; }
+.edition .motion-toggle:is(:hover, :focus-visible) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  rotate: -10deg;
+}
+
+@media (min-width: 741px) {
+  .edition .nav { display: contents; }
+  .edition .nav a:first-child { margin-left: auto; }
+  .edition .nav .pill { order: 1; margin-left: -.36vw; }
+}
+
+@media (max-width: 740px) {
+  .edition .nav { order: 1; }
+}
+
+@media (max-width: 370px) {
+  .edition .header { gap: 0 9px; }
+  .edition .location { font-size: .68rem; padding-left: 9px; }
+  .edition .menu-toggle { font-size: .9rem; }
+}
+
+.edition .wordmark span { display: inline-block; }
+.edition .wordmark:hover span { animation: print-dot .65s var(--snap); }
+.edition .location:hover svg { color: var(--blue); animation: print-pin .5s ease; }
+@keyframes print-pin { 42% { translate: 0 -22%; rotate: -12deg; } }
+
+.edition :is(.nav, .intro-links) a:not(.pill) {
+  background: linear-gradient(var(--blue) 0 0) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .33s var(--snap), color .18s;
+}
+.edition :is(.nav, .intro-links) a:not(.pill):is(:hover, :focus-visible) { background-size: 100% 1.5px; }
+
+.edition .pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: scale .34s var(--spring);
+}
+.edition .pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  z-index: -1;
+  clip-path: circle(0% at 50% 110%);
+  transition: clip-path .48s var(--snap);
+}
+.edition .nav .pill:hover, .edition .intro-links .pill::before { background: var(--ink); }
+.edition .intro-links .pill:hover { background: var(--blue); }
+.edition .pill:is(:hover, :focus-visible)::before { clip-path: circle(80% at 50% 110%); }
+.edition .pill:active { scale: .95; }
+.edition .intro-links .pill:hover .arrow { animation: print-down .65s var(--snap); }
+@keyframes print-down {
+  40% { translate: 0 160%; }
+  41% { translate: 0 -160%; }
+}
+
+.edition h1 b {
+  display: inline-block;
+  transition: opacity .55s, translate .74s var(--snap), clip-path .75s var(--snap);
+  clip-path: inset(-60% -8% -15%);
+}
+.edition h1 b:last-child { transition-delay: .11s; }
+.edition h1 i {
+  font-style: normal;
+  position: relative;
+  top: 0;
+  transition: top .45s var(--spring), color .46s;
+}
+@media (hover: hover) {
+  .edition[data-paused=false] h1 i:hover {
+    top: -.085em;
+    color: var(--blue);
+    transition-duration: .13s;
+  }
+  .edition[data-paused=false] h1 :is(i:has(+ i:hover), i:hover + i) { top: -.03em; }
+}
+.edition h1 span {
+  transition: scale .42s .54s var(--spring), rotate .68s .42s var(--snap);
+}
+.edition h1:hover span { animation: print-dot .8s var(--snap); }
+@keyframes print-dot {
+  35% { transform: translateY(-120%) rotate(110deg); }
+  60% { transform: translateY(0) scaleY(.8) rotate(180deg); }
+  80% { transform: translateY(-25%) rotate(255deg); }
+  to { transform: rotate(270deg); }
+}
+
+.edition .intro p,
+.edition .intro-links a { transition: opacity .5s .23s, translate .6s .23s var(--snap); }
+.edition .intro-links a { transition-delay: .34s; }
+.edition .intro-links a:nth-child(2) { --wait: .4s; }
+.edition .intro-links a:nth-child(3) { --wait: .46s; }
+.edition .intro-links a:not(.pill) {
+  transition: background-size .33s var(--snap), color .18s,
+    opacity .45s var(--wait), translate .65s var(--wait) var(--snap);
+}
+
+.edition .intro p path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset .67s .59s ease-in-out;
+}
+.edition .intro p a:hover path { animation: print-underline .5s var(--snap); }
+@keyframes print-underline { from { stroke-dashoffset: 1; } }
+
+/* The greeting, orbit, cutout and screen print are independent layers. */
+.edition .portrait {
+  --dx: 0;
+  --dy: 0;
+  --lens-x: 360px;
+  --lens-y: 325px;
+  animation: none;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.print {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  pointer-events: none;
+}
+.print .bust {
+  transform: translate(calc(var(--dx) * 8px), calc(var(--dy) * 7px));
+  transition: transform .55s var(--snap), opacity .45s, translate .85s var(--snap);
+}
+.print .backdrop {
+  transform-origin: 360px 322px;
+  transform: translate(calc(var(--dx) * -12px), calc(var(--dy) * -10px));
+  transition: transform .68s var(--snap), scale .85s var(--spring);
+}
+.print .loop {
+  transform-origin: 360px 360px;
+  transform: rotate(calc(var(--dx) * 4deg + var(--dy) * 3deg));
+  transition: transform .7s var(--snap);
+}
+.print .loop use {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.1s .12s var(--snap);
+}
+.print .satellite { stroke: var(--paper); stroke-width: 2; }
+.print .sparkles {
+  transform: translate(calc(var(--dx) * 18px), calc(var(--dy) * 15px));
+  transition: transform .56s var(--snap);
+}
+.print .sparkles path, .edition .footer-orbit path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: print-glint 4s ease-in-out infinite;
+}
+.print .sparkles g:nth-child(2) path, .edition .footer-orbit g:last-child path { animation-delay: -1.6s; }
+.print .sparkles g:nth-child(3) path { animation-delay: -2.5s; }
+
+@keyframes print-glint {
+  0%, 65% { scale: 1; rotate: 0deg; }
+  74% { scale: .7; }
+  84% { scale: 1.28; }
+  to { scale: 1; rotate: 90deg; }
+}
+
+.print .greeting {
+  transform-origin: 555px 68px;
+  transition: transform .4s var(--spring);
+}
+.print .greeting path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset .25s .48s ease-in-out;
+}
+.print .greeting path:nth-child(2) { transition-duration: .37s; transition-delay: .7s; }
+.print .greeting path:nth-child(3) { transition-duration: .14s; transition-delay: 1.04s; }
+.print .greeting g:last-child path:first-child { transition-duration: .32s; transition-delay: 1.09s; }
+.print .greeting g:last-child path:last-child { transition-duration: .11s; transition-delay: 1.38s; }
+
+.print .rays { transition: opacity .22s; }
+.print .rays path {
+  stroke-dasharray: 36;
+  transform-origin: 231px 218px;
+  animation: print-rays 4.6s ease-in-out infinite;
+  transition: scale .3s var(--spring);
+}
+.print .rays path:nth-child(2) { animation-delay: .085s; }
+.print .rays path:last-child { animation-delay: .17s; }
+@keyframes print-rays {
+  0%, 87% { stroke-dashoffset: 0; }
+  93% { stroke-dashoffset: -37; }
+  100% { stroke-dashoffset: -72; }
+}
+
+.print #lens circle {
+  transform: translate(var(--lens-x), var(--lens-y)) scale(0);
+  transition: transform .42s var(--snap);
+}
+.print .skyline {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: transform .55s var(--snap), opacity .32s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .edition[data-paused=false] .portrait:hover #lens circle {
+    transform: translate(var(--lens-x), var(--lens-y)) scale(var(--lens-size, 0));
+    transition-duration: .19s;
+  }
+  .edition .portrait:hover .greeting { transform: rotate(5deg) scale(1.07); }
+  .edition .portrait:hover .rays path { scale: 1.18; }
+}
+.edition .portrait[aria-pressed=true] .print #lens circle {
+  transform: translate(var(--lens-x), var(--lens-y)) scale(10);
+  transition-duration: .75s;
+}
+.edition :is(.portrait[aria-pressed=true], .header:has(.location:hover) + main) .skyline {
+  opacity: 1;
+  transform: translateX(calc(var(--dx) * 11px));
+  transition-duration: .76s;
+}
+.edition :is(.portrait[aria-pressed=true], .header:has(.location:hover) + main) .rays { opacity: 0; }
+.edition .portrait[aria-pressed=true] .backdrop { scale: 1.055; }
+.edition .portrait[aria-pressed=true] .greeting { transform: translate(13px, -10px) rotate(6deg); }
+
+@supports (animation-timeline: view()) {
+  .edition .portrait { view-timeline-name: --print; }
+  .edition[data-paused=false] .print .loop { animation-name: print-turn; }
+  .edition[data-paused=false] .print .backdrop { animation-name: print-depth; }
+  .edition[data-paused=false] .print .sparkles { animation-name: print-rise; }
+  .edition[data-paused=false] .print :is(.loop, .backdrop, .sparkles) {
+    animation-timeline: --print;
+    animation-timing-function: linear;
+    animation-range: exit-crossing 0% exit-crossing 90%;
+    animation-fill-mode: both;
+  }
+  @keyframes print-turn { to { rotate: -29deg; } }
+  @keyframes print-depth { to { translate: 0 12%; } }
+  @keyframes print-rise { to { translate: 0 -21%; } }
+}
+
+/* Starting styles never replay after pausing or toggling colour. */
+@starting-style {
+  .edition h1 b { opacity: .1; translate: 0 .6em; clip-path: inset(-60% -8% 62%); }
+  .edition h1 span { scale: 0; rotate: -180deg; }
+  .edition .intro p, .edition .intro-links a { opacity: 0; translate: 0 20px; }
+  .print .backdrop { scale: .4; }
+  .print .bust { opacity: 0; translate: 0 11%; }
+  .edition .intro p path, .print .loop use, .print .greeting path { stroke-dashoffset: 1; }
+}
+
+.edition .contact-main.arrived > div { animation: edition-lift .58s var(--snap); }
+.edition .footer-orbit {
+  overflow: visible;
+  animation: print-sway 6s ease-in-out infinite alternate;
+}
+@keyframes print-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+html:has(.edition[data-paused=true]) { scroll-behavior: auto; }
+.edition[data-paused=true] *,
+.edition[data-paused=true] *::before,
+.edition[data-paused=true] *::after {
+  transition: none !important;
+  animation: none !important;
+}

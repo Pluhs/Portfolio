@@ -6,25 +6,25 @@ import { StudioScene } from './Studio'
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-export function useMotion(classic: boolean, studio: boolean) {
+const themeColors = { 1: '#f8f8f6', 2: '#090e30', 3: '#07191b', 4: '#f8f8f6' }
+
+export function useMotion(test: '1' | '2' | '3' | '4') {
+  const classic = test === '1'
   const [paused, setPaused] = useState(() => {
     if (classic || reduceMotion.matches) return true
     try { return localStorage.getItem('portfolio:pause') === 'true' } catch { return false }
   })
 
   useEffect(() => {
-    if (classic) {
-      document.title = 'Test 1 · Mohammed Al Assad — Software Engineer'
-      return
-    }
-    if (!studio) document.title = 'Test 2 · Mohammed Al Assad — Software Engineer'
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', studio ? '#07191b' : '#090e30')
+    document.title = `Test ${test} · Mohammed Al Assad — Software Engineer`
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[test])
+    if (classic) return
     const onChange = () => {
       if (reduceMotion.matches) setPaused(true)
     }
     reduceMotion.addEventListener('change', onChange)
     return () => reduceMotion.removeEventListener('change', onChange)
-  }, [classic, studio])
+  }, [classic, test])
 
   useEffect(() => {
     if (classic || paused) return
@@ -38,7 +38,8 @@ export function useMotion(classic: boolean, studio: boolean) {
       }
     })
     const sections = document.querySelectorAll(
-      '.work-heading, .tabs, .more, #experience-heading, .experience-entries li, .contact-main, .studio .more details',
+      '.work-heading, .tabs, .more, #experience-heading, .experience-entries li, .contact-main, ' +
+      '.studio .more details, .edition .more details, .edition .project',
     )
     for (const element of sections) {
       element.classList.add('rising')
