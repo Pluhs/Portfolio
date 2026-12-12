@@ -3,7 +3,7 @@ import './experience.css'
 
 type Entry = {
   company: string
-  logo?: string
+  logo: string
   location?: string
   role: string
   dates: string
@@ -55,6 +55,7 @@ const entries: Entry[] = [
   },
   {
     company: 'Concordia University',
+    logo: 'concordia.png',
     role: 'Software Engineering',
     dates: '2026',
   },
@@ -64,13 +65,7 @@ function ExperienceRow({ entry }: { entry: Entry }) {
   const content = (
     <>
       <span className="experience-company">
-        {entry.logo ? (
-          <img src={`${import.meta.env.BASE_URL}${entry.logo}`} alt="" loading="lazy" />
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
-            <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M23 9v7" />
-          </svg>
-        )}
+        <img src={`${import.meta.env.BASE_URL}${entry.logo}`} alt="" loading="lazy" />
         <span>
           <strong>{entry.company}</strong>
           {entry.location}

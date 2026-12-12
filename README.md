@@ -79,6 +79,7 @@ and Escape. Both interactive demos run locally in the browser without sending jo
 
 Edit roles and education in `src/Experience.tsx`. The portrait uses the original graduation
 photo. If you replace it, update the clip path in `src/Portrait.tsx` to match the new photo.
+The education row uses [Concordia University’s official site icon](https://www.concordia.ca/etc/designs/concordia/clientlibs/img/favicons/android-chrome-192x192.png).
 
 ## Content notes
 

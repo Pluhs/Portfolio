@@ -248,7 +248,7 @@
   width: clamp(30px, 3.35vw, 48px);
   margin: 0;
 }
-.expedition .experience-company img:not([src$="sgtv.webp"]) { filter: brightness(0) invert(1); }
+.expedition .experience-company img:is([src$="ericsson.webp"], [src$="pratt.webp"]) { filter: brightness(0) invert(1); }
 .expedition .experience-company strong {
   color: var(--paper);
   font-size: 1.15em;
