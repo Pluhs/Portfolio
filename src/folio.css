@@ -182,7 +182,7 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 .close-project svg { width: 22px; }
 .close-project:is(:hover,:focus-visible) { color: white; background: var(--accent); }
 .folio .project-dialog .aero-demo { padding: 3% 4% 4%; --blue: var(--accent); }
-.folio .project-dialog .aero-demo img { max-height: 30svh; }
+.folio .project-dialog .aero-demo > img { max-height: 30svh; }
 .folio .project-dialog .queue-demo { --signal: #ff9357; }
 .folio .project-dialog .queue-demo[data-phase=Recovered] { --signal: #74e6bf; }
 .folio .project-dialog:has(.sgtv-art) { width: min(90vw, 76dvh, 780px); }

@@ -313,6 +313,30 @@
   bottom: 0;
   background: linear-gradient(90deg,#1bb583 25%,#ff7434 25% 50%,#9165ed 50% 75%,#ffcc3a 75%);
 }
+.metro .team-photo {
+  --print-width: min(91cqw, clamp(260px, 80svh - 230px, 510px));
+  container-type: inline-size;
+  width: var(--print-width);
+  margin: min(14px, 3cqw) auto min(16px, 4cqw);
+  padding: calc(var(--print-width) * .03);
+  padding-bottom: calc(var(--print-width) * .04);
+  animation: place-photo .65s var(--snap) backwards;
+}
+.metro .team-photo figcaption { font-size: clamp(.75rem, 4.45cqw, 1.25rem); letter-spacing: normal; }
+.metro .project-dialog:has(.aero-demo) { max-height: 95dvh; }
+@media (max-height: 800px) {
+  .metro .project-dialog .aero-demo { padding-block: min(3%, 2.5svh); }
+  .metro .aero-demo__description { margin-block: .75em; }
+  .metro .aero-demo__steps button { padding-block: .7em; min-height: 44px; }
+}
+.metro .team-photo::before {
+  transform-origin: left center;
+  animation: tape-photo .37s .43s var(--snap) backwards;
+}
+@keyframes place-photo {
+  from { opacity: .4; translate: -2% 7%; transform: rotate(5deg); }
+}
+@keyframes tape-photo { from { scale: 0 1; } }
 .metro #experience { padding-bottom: 7vw; }
 .metro .experience-entries { position: relative; padding-left: clamp(24px,3.6vw,66px); }
 .metro .experience-entries li { position: relative; }

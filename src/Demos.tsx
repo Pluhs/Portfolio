@@ -93,7 +93,27 @@ const pipeline = [
   },
 ]
 
-export function AeroDemo() {
+export function TeamPhoto({ taped = false }: { taped?: boolean }) {
+  const photo = (
+    <img
+      src={`${import.meta.env.BASE_URL}aeroml-team.jpg`}
+      alt="The AeroML capstone team presenting their work at Concordia"
+      width="1086"
+      height="724"
+      loading="lazy"
+    />
+  )
+  if (!taped) return photo
+
+  return (
+    <figure className="team-photo">
+      {photo}
+      <figcaption>Our AeroML team at Concordia</figcaption>
+    </figure>
+  )
+}
+
+export function AeroDemo({ taped = false }: { taped?: boolean }) {
   const [step, setStep] = useState(0)
   const [running, setRunning] = useState(false)
 
@@ -108,13 +128,7 @@ export function AeroDemo() {
 
   return (
     <div className="aero-demo">
-      <img
-        src={`${import.meta.env.BASE_URL}aeroml-team.jpg`}
-        alt="The AeroML capstone team presenting their work at Concordia"
-        width="1086"
-        height="724"
-        loading="lazy"
-      />
+      <TeamPhoto taped={taped} />
       <div className="aero-demo__steps" role="group" aria-label="AeroML pipeline stages">
         {pipeline.map(({ name }, index) => (
           <button

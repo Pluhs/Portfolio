@@ -147,7 +147,29 @@
   background: var(--signal);
 }
 
-.aero-demo img {
+.team-photo {
+  position: relative;
+  background: white;
+  padding: 3% 3% 4%;
+  box-shadow: 0 1px 1px #0001, 0 8px 23px #1c160f20;
+  rotate: -4deg;
+  transition: rotate .54s var(--spring);
+}
+.team-photo::before {
+  content: '';
+  position: absolute;
+  width: 34%;
+  height: 9%;
+  top: -4%;
+  left: 34%;
+  rotate: 8deg;
+  background: var(--grain), #ffda70cf;
+}
+.team-photo:hover { rotate: 0deg; }
+.team-photo img { height: auto; }
+.team-photo figcaption { text-align: center; margin-top: 4%; font: clamp(.75rem,1.17vw,1.18rem) var(--mono); }
+
+.aero-demo > img {
   width: 100%;
   aspect-ratio: 2.5;
   height: auto;
@@ -237,7 +259,7 @@
     min-height: 4.5em;
   }
 
-  .aero-demo img {
+  .aero-demo > img {
     aspect-ratio: 1.8;
   }
 }

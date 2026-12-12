@@ -255,7 +255,7 @@ function IllustratedProject({ project, print, turn }: { project: Project, print?
               </svg>
             </button>
           </div>
-          {showDemo && project.media}
+          {showDemo && (id === 'aeroml' && print === 'ticket' ? <AeroDemo taped /> : project.media)}
         </dialog>
       )}
     </>
