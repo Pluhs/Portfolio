@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Arrow } from './Icons'
 import { AtlasGallery } from './AtlasGallery'
 import { AeroDemo, AsyncraDemo } from './Demos'
@@ -147,8 +147,25 @@ function ProjectTitle({ project }: { project: Project }) {
   )
 }
 
-function IllustratedProject({ project }: { project: Project }) {
+function Postmark({ index }: { index: number }) {
+  return (
+    <svg viewBox="0 0 180 98" className="postmark" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.7">
+        <circle cx="48" cy="49" r="45" />
+        <circle cx="48" cy="49" r="29" />
+        <path id="stamp-rim" d="M11 49a37 37 0 1 1 74 0a37 37 0 1 1-74 0" stroke="none" />
+        {[32, 43, 54, 65].map(y => <path key={y} d={`M87 ${y}q12 -8 23 0t23 0t23 0t23 0`} />)}
+      </g>
+      <text fill="currentColor" fontSize="10" letterSpacing="2.25" dy="3"><textPath href="#stamp-rim" startOffset="1%">MONTRÉAL • QC • MONTRÉAL • QC •</textPath></text>
+      <text x="48" y="58" textAnchor="middle" fontSize="26" fill="currentColor">0{index + 1}</text>
+    </svg>
+  )
+}
+
+function IllustratedProject({ project, turn }: { project: Project, turn?: (step: number) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const drag = useRef<number | null>(null)
+  const swiped = useRef(false)
   const [showDemo, setShowDemo] = useState(false)
   const { id, name, openLabel } = project
   function open() {
@@ -156,10 +173,47 @@ function IllustratedProject({ project }: { project: Project }) {
     dialog.current?.showModal()
   }
 
+  function tilt(event: PointerEvent<HTMLButtonElement>) {
+    if (!turn) return
+    const cover = event.currentTarget
+    const rect = cover.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - .5
+    const y = (event.clientY - rect.top) / rect.height - .5
+    cover.style.setProperty('--pitch', `${-15 * y}deg`)
+    cover.style.setProperty('--yaw', `${18 * x}deg`)
+    if (drag.current !== null) cover.style.setProperty('--pull', `${(event.clientX - drag.current) * .4}px`)
+  }
+
+  function release({ currentTarget }: PointerEvent<HTMLButtonElement>) {
+    drag.current = null
+    for (const key of ['--pull', '--pitch', '--yaw']) currentTarget.style.removeProperty(key)
+  }
+
   return (
     <>
-      <button className="cover-art" aria-label={`${name} — ${openLabel}`} aria-haspopup="dialog" onClick={open}>
-        <ProjectPrint id={id} />
+      <button className="cover-art" aria-label={`${name} — ${openLabel}`} aria-haspopup="dialog"
+        onPointerMove={tilt} onPointerCancel={release} onPointerLeave={release}
+        onPointerDown={e => {
+          if (!turn || !e.isPrimary || e.button !== 0) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          swiped.current = false
+          drag.current = e.clientX
+        }}
+        onPointerUp={e => {
+          const delta = e.clientX - (drag.current ?? e.clientX)
+          release(e)
+          if (turn && Math.abs(delta) > 55) {
+            swiped.current = true
+            turn(delta < 0 ? 1 : -1)
+          }
+        }}
+        onClick={e => { if (e.detail === 0 || !swiped.current) open() }}>
+        {turn ? <span className="postage">
+          <span className="postage-face">
+            <ProjectPrint id={id} />
+            <Postmark index={projects.indexOf(project)} />
+          </span>
+        </span> : <ProjectPrint id={id} />}
       </button>
       <div className="project-info">
         <ProjectTitle project={project} />
@@ -191,7 +245,7 @@ function IllustratedProject({ project }: { project: Project }) {
   )
 }
 
-export function Work({ illustrated = false }: { illustrated?: boolean }) {
+export function Work({ illustrated = false, voyage = false }: { illustrated?: boolean, voyage?: boolean }) {
   const [active, setActive] = useState(() => Math.max(0, projectFromHash()))
   const tablist = useRef<HTMLDivElement>(null)
   const project = projects[active]
@@ -250,7 +304,7 @@ export function Work({ illustrated = false }: { illustrated?: boolean }) {
       </div>
       <div key={project.id} role="tabpanel" tabIndex={0} id="project-panel"
         aria-labelledby={`tab-${project.id}`} className="project">
-        {illustrated ? <IllustratedProject project={project} /> : <>
+        {illustrated ? <IllustratedProject project={project} turn={voyage ? step => choose(active + step) : undefined} /> : <>
           {project.media}
           <div className="project-info">
             <ProjectTitle project={project} />

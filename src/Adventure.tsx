@@ -14,7 +14,8 @@ export function useMotion(test: string, themeColor: string) {
   })
 
   useEffect(() => {
-    document.title = `Test ${test} · Mohammed Al Assad — Software Engineer`
+    const preview = new URLSearchParams(location.search).has('test')
+    document.title = `${preview ? 'Test ' + test + ' · ' : ''}Mohammed Al Assad — Software Engineer`
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
     if (classic) return
     const onChange = () => {

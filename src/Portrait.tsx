@@ -19,12 +19,12 @@ function PaperCutouts() {
   )
 }
 
-type PortraitProps = { interactive: boolean, chroma: boolean, paused: boolean }
+type PortraitProps = { interactive: boolean, chroma: boolean, paused: boolean, voyage?: boolean }
 
 // The silhouette follows the original 1200 × 1800 graduation photograph.
 // Keeping the clipping paths in photo coordinates preserves the actual portrait.
-export function Portrait({ interactive, chroma, paused }: PortraitProps) {
-  const disc = chroma ? { cx: 347, cy: 322, r: 253 } : { cx: 360, cy: 322, r: 243 }
+export function Portrait({ interactive, chroma, paused, voyage }: PortraitProps) {
+  const disc = chroma ? { cx: 347, cy: 322, r: 253 } : { cx: 360, cy: 322, r: voyage ? 261 : 243 }
   const art = (
     <svg className={interactive ? 'print' : 'portrait'} viewBox="0 0 720 720" role="img" aria-label="Mohammed Al Assad in his Concordia graduation gown">
       <defs>
@@ -44,6 +44,11 @@ export function Portrait({ interactive, chroma, paused }: PortraitProps) {
             </feComponentTransfer>
           )}
         </filter>
+        {voyage && <linearGradient id="sunset" x1="0" x2="0" y2="1">
+          <stop stopColor="#ff4126" />
+          <stop offset=".55" stopColor="#ff582d" />
+          <stop offset="1" stopColor="#ff9e46" />
+        </linearGradient>}
         <clipPath id="bust">
           <circle cx="352" cy="398" r="319" />
           <rect x="180" width="320" height="300" />
@@ -73,6 +78,7 @@ export function Portrait({ interactive, chroma, paused }: PortraitProps) {
       {chroma && <PaperCutouts />}
       <g className="backdrop">
         <circle {...disc} fill="var(--blue)" />
+        {voyage && <circle className="sunset" {...disc} fill="url(#sunset)" />}
         {interactive && <>
           <g clipPath="url(#disc)">
             <image className="skyline" href={`${import.meta.env.BASE_URL}montreal-ink.webp`} x="80" y="204" width="560" height="188" />

@@ -14,7 +14,8 @@ npm run dev
 
 | Version | Preview path | Local branch |
 | --- | --- | --- |
-| Test 8 · Illustrated projects | `/Portfolio/` or `/Portfolio/?test=8` | `codex/test-8` |
+| Test 9 · Montréal to the deep | `/Portfolio/` or `/Portfolio/?test=9` | `codex/test-9` |
+| Test 8 · Illustrated projects | `/Portfolio/?test=8` | `codex/test-8` |
 | Test 7 · Montréal from night to morning | `/Portfolio/?test=7` | `codex/test-7` |
 | Test 6 · Studio with Inter | `/Portfolio/?test=6` | `codex/test-6` |
 | Test 5 · Colour poster | `/Portfolio/?test=5` | `codex/test-5` |
@@ -22,6 +23,12 @@ npm run dev
 | Test 3 · Rainy studio | `/Portfolio/?test=3` | `codex/test-3` |
 | Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
 | Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
+
+Test 9 opens at the Montréal waterfront. Tap the portrait for colour or the paper boat
+to jump a wave. Scroll underwater and swipe the project stamps to switch projects.
+Tap a stamp to open its gallery, demo or artwork. Open a row in More projects to
+change the whale’s screen or tap the screen for Montréal time. The sound button
+enables synthesized surf that softens underwater. Audio starts off.
 
 Test 8 carries the portrait’s halftone print style through the portfolio. Select a project
 and open its illustration to see the AtlasML screenshots, try the Asyncra simulation,
@@ -45,7 +52,7 @@ In Test 4, move over the name, location or portrait. Tap the portrait to reveal
 the original photo in colour and the Montréal skyline. Tap again to return to the print.
 
 In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
-on the focused controls. The pause preference is stored in the browser. Tests 2–8
+on the focused controls. The pause preference is stored in the browser. Tests 2–9
 start paused when the system requests reduced motion.
 
 ## Production build
