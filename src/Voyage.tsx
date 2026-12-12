@@ -90,7 +90,7 @@ function PaperBoat({ paused }: { paused: boolean }) {
 export function Harbour({ children, paused }: Scene) {
   const ref = useDepth(paused)
   return (
-    <div ref={ref} className="harbour">
+    <div ref={ref} className="panorama harbour">
       <div className="waterfront" aria-hidden="true">
         <img src={tide + 'port.webp'} width="2172" height="724" alt="" fetchPriority="high" />
       </div>
@@ -108,7 +108,7 @@ export function Harbour({ children, paused }: Scene) {
 
 export function BelowWater({ paused, children }: Scene) {
   return (
-    <div className="below-water">
+    <div className="after-dark below-water">
       <div aria-hidden="true" className="light-shafts"><i /><i /><i /></div>
       <Shoal paused={paused} />
       <Spray paused={paused} submerged />

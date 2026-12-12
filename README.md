@@ -14,7 +14,8 @@ npm run dev
 
 | Version | Preview path | Local branch |
 | --- | --- | --- |
-| Test 9 · Montréal to the deep | `/Portfolio/` or `/Portfolio/?test=9` | `codex/test-9` |
+| Test 10 · Montréal in motion | `/Portfolio/` or `/Portfolio/?test=10` | `codex/test-10` |
+| Test 9 · Montréal to the deep | `/Portfolio/?test=9` | `codex/test-9` |
 | Test 8 · Illustrated projects | `/Portfolio/?test=8` | `codex/test-8` |
 | Test 7 · Montréal from night to morning | `/Portfolio/?test=7` | `codex/test-7` |
 | Test 6 · Studio with Inter | `/Portfolio/?test=6` | `codex/test-6` |
@@ -23,6 +24,12 @@ npm run dev
 | Test 3 · Rainy studio | `/Portfolio/?test=3` | `codex/test-3` |
 | Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
 | Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
+
+In Test 10, tap the portrait to see the city at dusk. The sound button starts an
+original instrumental loop. Follow the metro line to the projects, swipe between
+illustrated tickets, and select one to open its demo or gallery. In the studio, open
+a project to change the screen, tap the monitor to see the clock, switch the lamp
+or pet the cat. Tap the night sky in the contact section to launch fireworks.
 
 Test 9 opens at the Montréal waterfront. Tap the portrait for colour or the paper boat
 to jump a wave. Scroll underwater and swipe the project stamps to switch projects.
@@ -52,7 +59,7 @@ In Test 4, move over the name, location or portrait. Tap the portrait to reveal
 the original photo in colour and the Montréal skyline. Tap again to return to the print.
 
 In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
-on the focused controls. The pause preference is stored in the browser. Tests 2–9
+on the focused controls. The pause preference is stored in the browser. Tests 2–10
 start paused when the system requests reduced motion.
 
 ## Production build

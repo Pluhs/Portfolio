@@ -5,7 +5,29 @@ import { ProjectSignal } from './ProjectSignal'
 import { Steam } from './Studio'
 import './desk-print.css'
 
-export function DeskPrint({ submarine = false }: { submarine?: boolean }) {
+function Apartment() {
+  const [lit, setLit] = useState(true)
+  const [pets, setPets] = useState(0)
+  useEffect(() => {
+    if (!pets) return
+    const timer = window.setTimeout(() => setPets(0), 2400)
+    return () => window.clearTimeout(timer)
+  }, [pets])
+
+  return (
+    <>
+      <img src={`${import.meta.env.BASE_URL}metro/room.webp`} alt="A Montréal studio with a vintage computer and a sleeping tabby" width="1536" height="1024" loading="lazy" />
+      <button type="button" className="studio-light" aria-label="Desk lamp" aria-pressed={lit}
+        title={lit ? 'Turn off the lamp' : 'Turn on the lamp'} onClick={() => setLit(!lit)} />
+      <button type="button" className="studio-cat" aria-label="Pet the sleeping cat" title="Pet the sleeping cat"
+        onClick={() => setPets(n => n + 1)}>
+        {pets > 0 && <span key={pets} aria-hidden="true">♥</span>}
+      </button>
+    </>
+  )
+}
+
+export function DeskPrint({ scene }: { scene: 'submarine' | 'apartment' | 'desk' }) {
   const monitor = useRef<HTMLButtonElement>(null)
   const [clock, setClock] = useState(false)
   const label = clock ? 'Return to the project display' : 'Show the Montréal clock'
@@ -21,7 +43,7 @@ export function DeskPrint({ submarine = false }: { submarine?: boolean }) {
 
   return (
     <div className="desk-print">
-      {submarine ? <>
+      {scene === 'apartment' ? <Apartment /> : scene === 'submarine' ? <>
         <img src={`${import.meta.env.BASE_URL}tide/whale.webp`} alt="A little study inside a mechanical whale" width="2149" height="732" loading="lazy" />
         <div className="lanterns" aria-hidden="true"><i /><i /><i /></div>
       </> : <>

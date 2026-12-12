@@ -17,9 +17,9 @@ export function Greeting() {
   )
 }
 
-type PrintProps = { children: ReactNode, paused: boolean, chroma: boolean }
+type PrintProps = { children: ReactNode, paused: boolean, chroma: boolean, title?: string }
 
-export function Print({ paused, chroma, children }: PrintProps) {
+export function Print({ paused, chroma, title, children }: PrintProps) {
   const [alternate, setAlternate] = useState(false)
   const frame = useRef<HTMLButtonElement>(null)
 
@@ -64,7 +64,7 @@ export function Print({ paused, chroma, children }: PrintProps) {
   }, [paused])
 
   return (
-    <button ref={frame} className="portrait" type="button"
+    <button ref={frame} className="portrait" type="button" title={title}
       aria-label={chroma ? 'Show Mohammed’s portrait in poster colours with the Montréal skyline'
         : 'Show Mohammed’s graduation portrait in colour with the Montréal skyline'}
       aria-pressed={alternate} onClick={() => setAlternate(!alternate)}>

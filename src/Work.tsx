@@ -162,7 +162,24 @@ function Postmark({ index }: { index: number }) {
   )
 }
 
-function IllustratedProject({ project, turn }: { project: Project, turn?: (step: number) => void }) {
+type PrintKind = 'stamp' | 'ticket'
+
+function Ticket({ project }: { project: Project }) {
+  return (
+    <span className="ticket" aria-hidden="true">
+      <span className="ticket-face">
+        <ProjectPrint id={project.id} />
+        <span className="ticket-stub">
+          <b>0{projects.indexOf(project) + 1}</b>
+          <span>Montréal</span>
+          <i />
+        </span>
+      </span>
+    </span>
+  )
+}
+
+function IllustratedProject({ project, print, turn }: { project: Project, print?: PrintKind, turn: (step: number) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const drag = useRef<number | null>(null)
   const swiped = useRef(false)
@@ -174,7 +191,7 @@ function IllustratedProject({ project, turn }: { project: Project, turn?: (step:
   }
 
   function tilt(event: PointerEvent<HTMLButtonElement>) {
-    if (!turn) return
+    if (!print) return
     const cover = event.currentTarget
     const rect = cover.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - .5
@@ -194,7 +211,7 @@ function IllustratedProject({ project, turn }: { project: Project, turn?: (step:
       <button className="cover-art" aria-label={`${name} — ${openLabel}`} aria-haspopup="dialog"
         onPointerMove={tilt} onPointerCancel={release} onPointerLeave={release}
         onPointerDown={e => {
-          if (!turn || !e.isPrimary || e.button !== 0) return
+          if (!print || !e.isPrimary || e.button !== 0) return
           e.currentTarget.setPointerCapture(e.pointerId)
           swiped.current = false
           drag.current = e.clientX
@@ -202,13 +219,13 @@ function IllustratedProject({ project, turn }: { project: Project, turn?: (step:
         onPointerUp={e => {
           const delta = e.clientX - (drag.current ?? e.clientX)
           release(e)
-          if (turn && Math.abs(delta) > 55) {
+          if (print && Math.abs(delta) > 55) {
             swiped.current = true
             turn(delta < 0 ? 1 : -1)
           }
         }}
         onClick={e => { if (e.detail === 0 || !swiped.current) open() }}>
-        {turn ? <span className="postage">
+        {print === 'ticket' ? <Ticket project={project} /> : print === 'stamp' ? <span className="postage">
           <span className="postage-face">
             <ProjectPrint id={id} />
             <Postmark index={projects.indexOf(project)} />
@@ -245,7 +262,7 @@ function IllustratedProject({ project, turn }: { project: Project, turn?: (step:
   )
 }
 
-export function Work({ illustrated = false, voyage = false }: { illustrated?: boolean, voyage?: boolean }) {
+export function Work({ illustrated = false, print }: { illustrated?: boolean, print?: PrintKind }) {
   const [active, setActive] = useState(() => Math.max(0, projectFromHash()))
   const tablist = useRef<HTMLDivElement>(null)
   const project = projects[active]
@@ -304,7 +321,7 @@ export function Work({ illustrated = false, voyage = false }: { illustrated?: bo
       </div>
       <div key={project.id} role="tabpanel" tabIndex={0} id="project-panel"
         aria-labelledby={`tab-${project.id}`} className="project">
-        {illustrated ? <IllustratedProject project={project} turn={voyage ? step => choose(active + step) : undefined} /> : <>
+        {illustrated ? <IllustratedProject project={project} print={print} turn={step => choose(active + step)} /> : <>
           {project.media}
           <div className="project-info">
             <ProjectTitle project={project} />

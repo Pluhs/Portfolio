@@ -19,11 +19,11 @@ function PaperCutouts() {
   )
 }
 
-type PortraitProps = { interactive: boolean, chroma: boolean, paused: boolean, voyage?: boolean }
+type PortraitProps = { interactive: boolean, chroma: boolean, paused: boolean, voyage?: boolean, title?: string }
 
 // The silhouette follows the original 1200 × 1800 graduation photograph.
 // Keeping the clipping paths in photo coordinates preserves the actual portrait.
-export function Portrait({ interactive, chroma, paused, voyage }: PortraitProps) {
+export function Portrait({ interactive, chroma, paused, voyage, title }: PortraitProps) {
   const disc = chroma ? { cx: 347, cy: 322, r: 253 } : { cx: 360, cy: 322, r: voyage ? 261 : 243 }
   const art = (
     <svg className={interactive ? 'print' : 'portrait'} viewBox="0 0 720 720" role="img" aria-label="Mohammed Al Assad in his Concordia graduation gown">
@@ -116,5 +116,5 @@ export function Portrait({ interactive, chroma, paused, voyage }: PortraitProps)
       {interactive && <Greeting />}
     </svg>
   )
-  return interactive ? <Print paused={paused} chroma={chroma}>{art}</Print> : art
+  return interactive ? <Print paused={paused} chroma={chroma} title={title}>{art}</Print> : art
 }

@@ -12,6 +12,8 @@ import { DeskPrint } from './DeskPrint'
 import { RainSound } from './RainSound'
 import { Harbour, BelowWater, Lighthouse } from './Voyage'
 import { SeaSound } from './SeaSound'
+import { CitySound } from './CitySound'
+import { Plateau, Station, Rooftops } from './Montreal'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
 const preview = new URLSearchParams(location.search).get('test')
@@ -24,13 +26,15 @@ const versions = [
   { id: '6', theme: 'expedition studio studio-sans', color: '#07191b' },
   { id: '7', theme: 'edition story', color: '#f8f8f6' },
   { id: '8', theme: 'edition folio', color: '#f8f8f6' },
-  { id: '9', theme: 'edition folio voyage', color: '#faf3e3' },
+  { id: '9', theme: 'edition folio journey voyage', color: '#faf3e3' },
+  { id: '10', theme: 'edition folio journey metro', color: '#f6f5eb' },
 ]
 const { id: test, theme, color } = versions.find(v => v.id === preview) ?? versions[versions.length - 1]
 const studio = test === '3' || test === '6'
 const story = test === '7'
 const voyage = test === '9'
-const folio = test === '8' || voyage
+const metro = test === '10'
+const folio = test === '8' || voyage || metro
 
 function MontrealClock() {
   return (
@@ -117,7 +121,8 @@ function Intro({ paused }: { paused: boolean }) {
       <h1 id="name" aria-label="Mohammed Al Assad">
         <b>{lettering('Mohammed')}</b><br /><b>{lettering('Al Assad')}<span aria-hidden="true">.</span></b>
       </h1>
-      <Portrait interactive={test !== '1'} chroma={test === '5'} paused={paused} voyage={voyage} />
+      <Portrait interactive={test !== '1'} chroma={test === '5'} paused={paused} voyage={voyage}
+        title={metro ? 'Switch between daylight and dusk in Montréal' : undefined} />
       <p>DevOps Developer at <a href="#experience">Ericsson<svg viewBox="0 0 140 12" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d="M1 8Q68 -1 138 5Q70 1 13 11" stroke="currentColor" fill="none" strokeWidth="2.5" />
       </svg></a>. I build backend systems and desktop tools for training machine learning models.</p>
@@ -166,7 +171,7 @@ function Contact({ children }: { children?: ReactNode }) {
               <span role="status">{message}</span>
             </div>
           </div>
-          {voyage ? null : folio ? <CityPrint /> : <svg className="footer-orbit" viewBox="0 0 320 200" aria-hidden="true">
+          {voyage || metro ? null : folio ? <CityPrint /> : <svg className="footer-orbit" viewBox="0 0 320 200" aria-hidden="true">
             {test === '5' && <>
               <circle cx="166" cy="81" r="76" fill="var(--sun)" />
               <circle cx="200" cy="134" r="47" fill="var(--pink)" />
@@ -198,11 +203,11 @@ export default function App() {
     ? <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>
     : <Intro paused={paused} />
   const projects = <>
-    <Work illustrated={folio} voyage={voyage} />
+    <Work illustrated={folio} print={metro ? 'ticket' : voyage ? 'stamp' : undefined} />
     {folio ? (
       <section className="shell section more" id="more-projects" aria-labelledby="more-heading">
         <div className="project-list"><ProjectList numbered exclusive /></div>
-        <DeskPrint submarine={voyage} />
+        <DeskPrint scene={metro ? 'apartment' : voyage ? 'submarine' : 'desk'} />
       </section>
     ) : story ? <NightProjects paused={paused} /> : <MoreProjects />}
   </>
@@ -213,16 +218,23 @@ export default function App() {
       <Header>
         {studio && <RainSound />}
         {voyage && <SeaSound />}
+        {metro && <CitySound />}
         {test !== '1' && <MotionToggle paused={paused} toggle={toggleMotion} />}
         {story && <RainSound />}
       </Header>
       <main>
-        {voyage ? <Harbour paused={paused}>{intro}</Harbour> : intro}
-        {voyage ? <BelowWater paused={paused}>{projects}</BelowWater> : projects}
+        {metro ? <>
+          <Plateau paused={paused}>{intro}</Plateau>
+          <Station>{projects}</Station>
+        </> : voyage ? <>
+          <Harbour paused={paused}>{intro}</Harbour>
+          <BelowWater paused={paused}>{projects}</BelowWater>
+        </> : <>{intro}{projects}</>}
         <Experience>{(story || folio) && <Skyline planeOnly={folio} />}</Experience>
       </main>
       <Contact>
         {voyage && <Lighthouse />}
+        {metro && <Rooftops paused={paused} />}
         {studio && <StudioWindow paused={paused} />}
         {story && <DayStudio />}
       </Contact>

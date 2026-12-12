@@ -1,0 +1,40 @@
+.metro-crossing {
+  --car-height: clamp(36px, 4.5vw, 96px);
+  --deck-height: clamp(14px, 1.6vw, 34px);
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--car-height) + var(--deck-height));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.metro-crossing__train {
+  position: absolute;
+  right: 32%;
+  bottom: var(--deck-height);
+  height: var(--car-height);
+  width: calc(49.5 * var(--car-height));
+  overflow: visible;
+}
+
+.metro-crossing__deck {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: var(--deck-height);
+  width: calc(100 * var(--deck-height));
+}
+
+/* The page toggle starts paused for users who prefer reduced motion. */
+.metro-crossing[data-paused=false] {
+  .metro-crossing__train { animation: mt-eastbound 24s linear infinite; }
+  .metro-crossing__track { animation: mt-sleepers 6s linear infinite; }
+  .metro-crossing__truss { animation: mt-girders 9s linear infinite; }
+}
+
+@keyframes mt-eastbound { to { transform: translateX(100%); } }
+@keyframes mt-sleepers { to { transform: translateX(-48px); } }
+@keyframes mt-girders { to { transform: translateX(-180px); } }
