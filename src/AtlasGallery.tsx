@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type RefObject } from 'react'
 import { Arrow } from './Icons'
 
 const screens = [
@@ -29,10 +29,11 @@ const screens = [
   },
 ]
 
-export function AtlasGallery() {
+export function AtlasGallery({ dialogRef }: { dialogRef?: RefObject<HTMLDialogElement | null> }) {
   const [index, setIndex] = useState(0)
   const [zoomed, setZoomed] = useState(false)
-  const dialog = useRef<HTMLDialogElement>(null)
+  const localDialog = useRef<HTMLDialogElement>(null)
+  const dialog = dialogRef ?? localDialog
   const current = screens[index]
   const src = `${import.meta.env.BASE_URL}atlasml-${current.file}.webp`
 
@@ -59,14 +60,16 @@ export function AtlasGallery() {
         if (event.key === 'ArrowRight') step(1)
       }}
     >
-      <button className="gallery-stage" aria-label={`Expand screenshot — ${current.title}`}
-        aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <img key={src} src={src} alt={current.alt} />
-        <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeWidth="1.7" fill="none">
-          <path d="M4 20 20 4M4 12v8h8M12 4h8v8" />
-        </svg>
-      </button>
-      {controls}
+      {!dialogRef && <>
+        <button className="gallery-stage" aria-label={`Expand screenshot — ${current.title}`}
+          aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+          <img key={src} src={src} alt={current.alt} />
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeWidth="1.7" fill="none">
+            <path d="M4 20 20 4M4 12v8h8M12 4h8v8" />
+          </svg>
+        </button>
+        {controls}
+      </>}
       <dialog className="lightbox" ref={dialog} aria-label="AtlasML screenshots"
         onClose={() => setZoomed(false)}
         onClick={(event) => {
@@ -80,7 +83,7 @@ export function AtlasGallery() {
               {!zoomed && <path d="M10 6v8" />}
             </svg>
           </button>
-          <button aria-label="Close screenshot" onClick={() => dialog.current?.close()}>
+          <button className="lightbox-close" aria-label="Close screenshot" onClick={() => dialog.current?.close()}>
             <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeWidth="1.8">
               <path d="M4 4l16 16M4 20 20 4" />
             </svg>

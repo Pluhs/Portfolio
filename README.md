@@ -14,13 +14,20 @@ npm run dev
 
 | Version | Preview path | Local branch |
 | --- | --- | --- |
-| Test 7 · Montréal from night to morning | `/Portfolio/` or `/Portfolio/?test=7` | `codex/test-7` |
+| Test 8 · Illustrated projects | `/Portfolio/` or `/Portfolio/?test=8` | `codex/test-8` |
+| Test 7 · Montréal from night to morning | `/Portfolio/?test=7` | `codex/test-7` |
 | Test 6 · Studio with Inter | `/Portfolio/?test=6` | `codex/test-6` |
 | Test 5 · Colour poster | `/Portfolio/?test=5` | `codex/test-5` |
 | Test 4 · Animated portrait | `/Portfolio/?test=4` | `codex/test-4` |
 | Test 3 · Rainy studio | `/Portfolio/?test=3` | `codex/test-3` |
 | Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
 | Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
+
+Test 8 carries the portrait’s halftone print style through the portfolio. Select a project
+and open its illustration to see the AtlasML screenshots, try the Asyncra simulation,
+explore the AeroML pipeline or view the original Secret Garden TV artwork. Under More
+projects, expand a row to change the picture on the monitor. Tap the monitor for the
+Montréal clock.
 
 Test 7 opens with the animated portrait and project gallery. Choose Studio to visit
 the rainy desk, then open a project to change the animation on the monitor.
@@ -38,7 +45,7 @@ In Test 4, move over the name, location or portrait. Tap the portrait to reveal
 the original photo in colour and the Montréal skyline. Tap again to return to the print.
 
 In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
-on the focused controls. The pause preference is stored in the browser. Tests 2–7
+on the focused controls. The pause preference is stored in the browser. Tests 2–8
 start paused when the system requests reduced motion.
 
 ## Production build
@@ -63,5 +70,5 @@ photo. If you replace it, update the clip path in `src/Portrait.tsx` to match th
 
 - GitHub: https://github.com/Pluhs
 - LinkedIn: https://www.linkedin.com/in/mohammed-alassad/
-- Set `VITE_ATLASML_WEBSITE_URL` at build time to replace “Website in progress” with a link to AtlasML.
+- Set `VITE_ATLASML_WEBSITE_URL` at build time to show a link to AtlasML alongside the gallery.
 - The project metrics shown on the site are grounded in the projects' documented local benchmarks and verification records.

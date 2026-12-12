@@ -3,10 +3,12 @@ import { MontrealTime } from './MontrealTime'
 import { Arrow, Star } from './Icons'
 import { Portrait } from './Portrait'
 import { Experience } from './Experience'
-import { Work, MoreProjects } from './Work'
+import { Work, MoreProjects, ProjectList } from './Work'
 import { AdventureIntro, MotionToggle, useMotion } from './Adventure'
 import { StudioWindow, Tabby } from './Studio'
 import { DayStudio, NightProjects, Skyline } from './Story'
+import { CityPrint } from './ProjectPrint'
+import { DeskPrint } from './DeskPrint'
 import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
@@ -19,10 +21,12 @@ const versions = [
   { id: '5', theme: 'edition chroma', color: '#fff3cd' },
   { id: '6', theme: 'expedition studio studio-sans', color: '#07191b' },
   { id: '7', theme: 'edition story', color: '#f8f8f6' },
+  { id: '8', theme: 'edition folio', color: '#f8f8f6' },
 ]
 const { id: test, theme, color } = versions.find(v => v.id === preview) ?? versions[versions.length - 1]
 const studio = test === '3' || test === '6'
 const story = test === '7'
+const folio = test === '8'
 
 function MontrealClock() {
   return (
@@ -82,7 +86,7 @@ function Header({ children }: { children?: ReactNode }) {
         <a href="#work">Work</a>
         {story && <a href="#more-projects">Studio</a>}
         <a href="#experience">Experience</a>
-        <a className="pill" href={story ? '#contact' : `mailto:${EMAIL}`}>Let’s talk <Arrow /></a>
+        <a className="pill" href={story || folio ? '#contact' : `mailto:${EMAIL}`}>Let’s talk <Arrow /></a>
       </nav>
       {children}
     </header>
@@ -153,18 +157,19 @@ function Contact({ children }: { children?: ReactNode }) {
                   <rect x="8" y="8" width="13" height="13" rx="1.5" />
                   <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" />
                 </svg>
+                {folio && 'Copy'}
               </button>
               <span role="status">{message}</span>
             </div>
           </div>
-          <svg className="footer-orbit" viewBox="0 0 320 200" aria-hidden="true">
+          {folio ? <CityPrint /> : <svg className="footer-orbit" viewBox="0 0 320 200" aria-hidden="true">
             {test === '5' && <>
               <circle cx="166" cy="81" r="76" fill="var(--sun)" />
               <circle cx="200" cy="134" r="47" fill="var(--pink)" />
             </>}
             <ellipse cx="160" cy="100" rx="164" ry="53" transform="rotate(-27 160 100)" fill="none" stroke="currentColor" strokeWidth="2" />
             <Star x={112} y={55} r={24} /><Star x={229} y={128} r={25} />
-          </svg>
+          </svg>}
         </div>
         <div className="contact-links">
           <span>© {new Date().getFullYear()} Mohammed Al Assad</span>
@@ -197,9 +202,14 @@ export default function App() {
         {test === '2' || studio
           ? <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>
           : <Intro paused={paused} />}
-        <Work />
-        {story ? <NightProjects paused={paused} /> : <MoreProjects />}
-        <Experience>{story && <Skyline />}</Experience>
+        <Work illustrated={folio} />
+        {folio ? (
+          <section className="shell section more" id="more-projects" aria-labelledby="more-heading">
+            <div className="project-list"><ProjectList numbered exclusive /></div>
+            <DeskPrint />
+          </section>
+        ) : story ? <NightProjects paused={paused} /> : <MoreProjects />}
+        <Experience>{(story || folio) && <Skyline planeOnly={folio} />}</Experience>
       </main>
       <Contact>
         {studio && <StudioWindow paused={paused} />}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Arrow } from './Icons'
 import { AtlasGallery } from './AtlasGallery'
 import { AeroDemo, AsyncraDemo } from './Demos'
+import { ProjectPrint } from './ProjectPrint'
 import './work.css'
 
 const atlasURL = import.meta.env.VITE_ATLASML_WEBSITE_URL?.trim()
@@ -9,10 +10,17 @@ const assets = import.meta.env.BASE_URL
 
 const projects = [
   {
-    id: 'atlasml',
+    id: 'atlasml' as const,
     name: 'AtlasML',
+    openLabel: 'View screenshots',
     icon: 'atlasml-icon.webp',
     media: <AtlasGallery />,
+    summary: (
+      <>
+        <p>I’m building a desktop app for training machine learning models on tabular data.</p>
+        <p>Trace a prediction back to the model, cleaning steps, and dataset behind it. Your data stays local unless you export it.</p>
+      </>
+    ),
     description: (
       <>
         <p>I’m building a desktop app for training machine learning models on tabular data.</p>
@@ -25,9 +33,17 @@ const projects = [
       : <span className="project-status">Website in progress</span>,
   },
   {
-    id: 'asyncra',
+    id: 'asyncra' as const,
     name: 'Asyncra',
+    openLabel: 'Try the simulation',
     media: <AsyncraDemo />,
+    summary: (
+      <>
+        <p>What happens when a worker crashes halfway through a job?</p>
+        <p>I built a Postgres queue that lets another worker take over when a lease expires. It guards against recording the same job twice.</p>
+        <p>With 16 workers and 76,000 jobs, my local benchmark hit a median of <strong>874 jobs per second.</strong></p>
+      </>
+    ),
     description: (
       <>
         <p>If a worker crashes halfway through a job, how can another worker finish it safely?</p>
@@ -39,10 +55,18 @@ const projects = [
     action: <a href="https://asyncra.vercel.app" target="_blank" rel="noreferrer">Open live console <Arrow /></a>,
   },
   {
-    id: 'aeroml',
+    id: 'aeroml' as const,
     name: 'AeroML',
+    openLabel: 'Explore the pipeline',
     icon: 'aeroml-logo.png',
     media: <AeroDemo />,
+    summary: (
+      <>
+        <p>I co-led a team of more than ten engineers building a desktop machine learning app for manufacturing at Pratt &amp; Whitney Canada.</p>
+        <p>We cut model development time from weeks to minutes and reduced mean absolute error by <strong>38.2%</strong> against the internal baseline.</p>
+        <p>This capstone led me to build <a href="#atlasml">AtlasML</a>.</p>
+      </>
+    ),
     description: (
       <>
         <p>I co-led a team of more than ten engineers on a desktop machine learning app for a Pratt &amp; Whitney Canada manufacturing use case.</p>
@@ -54,12 +78,19 @@ const projects = [
     action: <Contributions />,
   },
   {
-    id: 'sgtv',
+    id: 'sgtv' as const,
     name: 'SGTV App',
+    openLabel: 'View artwork',
     media: (
       <div className="sgtv-art">
         <img src={`${assets}sgtv.webp`} alt="Illustrated Secret Garden TV character" width="1000" height="1000" />
       </div>
+    ),
+    summary: (
+      <>
+        <p>I’m the volunteer technical lead for Secret Garden TV’s children’s streaming app.</p>
+        <p>We’re exploring how kids can interact with the characters and stories they watch. I’m planning video playback, sign-in, and cloud infrastructure with the team.</p>
+      </>
     ),
     description: (
       <>
@@ -105,7 +136,62 @@ function projectFromHash() {
   return projects.findIndex(project => project.id === location.hash.slice(1))
 }
 
-export function Work() {
+type Project = typeof projects[number]
+
+function ProjectTitle({ project }: { project: Project }) {
+  return (
+    <h3>
+      {project.icon && <img src={assets + project.icon} alt="" />}
+      {project.name}
+    </h3>
+  )
+}
+
+function IllustratedProject({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [showDemo, setShowDemo] = useState(false)
+  const { id, name, openLabel } = project
+  function open() {
+    if (id !== 'atlasml') setShowDemo(true)
+    dialog.current?.showModal()
+  }
+
+  return (
+    <>
+      <button className="cover-art" aria-label={`${name} — ${openLabel}`} aria-haspopup="dialog" onClick={open}>
+        <ProjectPrint id={id} />
+      </button>
+      <div className="project-info">
+        <ProjectTitle project={project} />
+        {project.summary}
+        <Stack items={project.stack} />
+        <div className="project-actions">
+          <button className="open-project pill" aria-haspopup="dialog" onClick={open}>{openLabel} <Arrow /></button>
+          {(id !== 'atlasml' || atlasURL) && project.action}
+        </div>
+      </div>
+      {id === 'atlasml' ? <AtlasGallery dialogRef={dialog} /> : (
+        <dialog className="project-dialog" ref={dialog} aria-label={`${name} — ${openLabel}`}
+          onClose={() => setShowDemo(false)}
+          onClick={event => {
+            if (event.target === event.currentTarget) dialog.current?.close()
+          }}>
+          <div className="project-dialog-bar">
+            <strong>{name}</strong>
+            <button className="close-project" aria-label="Close project" onClick={() => dialog.current?.close()}>
+              <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 4l16 16M20 4 4 20" />
+              </svg>
+            </button>
+          </div>
+          {showDemo && project.media}
+        </dialog>
+      )}
+    </>
+  )
+}
+
+export function Work({ illustrated = false }: { illustrated?: boolean }) {
   const [active, setActive] = useState(() => Math.max(0, projectFromHash()))
   const tablist = useRef<HTMLDivElement>(null)
   const project = projects[active]
@@ -144,7 +230,8 @@ export function Work() {
   }
 
   return (
-    <section className="shell section work" id="work" aria-labelledby="work-heading">
+    <section className="shell section work" id="work" aria-labelledby="work-heading"
+      data-project={illustrated ? project.id : undefined}>
       {projects.map(item => <span className="project-anchor" key={item.id} id={item.id} />)}
       <div className="work-heading">
         <h2 id="work-heading">Selected work<sup>(0{projects.length})</sup></h2>
@@ -163,16 +250,15 @@ export function Work() {
       </div>
       <div key={project.id} role="tabpanel" tabIndex={0} id="project-panel"
         aria-labelledby={`tab-${project.id}`} className="project">
-        {project.media}
-        <div className="project-info">
-          <h3>
-            {project.icon && <img src={assets + project.icon} alt="" />}
-            {project.name}
-          </h3>
-          {project.description}
-          <Stack items={project.stack} />
-          {project.action}
-        </div>
+        {illustrated ? <IllustratedProject project={project} /> : <>
+          {project.media}
+          <div className="project-info">
+            <ProjectTitle project={project} />
+            {project.description}
+            <Stack items={project.stack} />
+            {project.action}
+          </div>
+        </>}
       </div>
     </section>
   )
@@ -207,13 +293,14 @@ export function MoreProjects() {
   )
 }
 
-export function ProjectList({ exclusive = false }: { exclusive?: boolean }) {
+export function ProjectList({ exclusive = false, numbered = false }: { exclusive?: boolean, numbered?: boolean }) {
   return (
     <>
-      <h2 id="more-heading">More projects</h2>
-      {moreProjects.map(item => (
+      <h2 id="more-heading">More projects{numbered && <sup>(0{moreProjects.length})</sup>}</h2>
+      {moreProjects.map((item, index) => (
         <details key={item.name} name={exclusive ? 'side-projects' : undefined}>
           <summary>
+            {numbered && <span className="project-number" aria-hidden="true">0{index + 1}</span>}
             <strong>{item.name}</strong>
             <span>{item.label}</span>
             <span className="plus" aria-hidden="true" />

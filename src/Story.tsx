@@ -20,12 +20,12 @@ export function NightProjects({ paused }: { paused: boolean }) {
   )
 }
 
-export function Skyline() {
+export function Skyline({ planeOnly = false }: { planeOnly?: boolean }) {
   return (
     <div className="dawn" aria-hidden="true">
-      <div className="river">
+      {!planeOnly && <div className="river">
         <img src={`${assets}montreal-morning.webp`} alt="" width="2172" height="724" loading="lazy" />
-      </div>
+      </div>}
       <svg className="paper-plane" viewBox="0 0 550 110" fill="none" stroke="currentColor"
         strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         <defs>
@@ -39,6 +39,7 @@ export function Skyline() {
           <path d="M455 22 537 6 496 57 484 47 468 57V33Z" fill="var(--sky)" />
           <path d="M468 33 537 6 476 41 468 57M476 41l8 6" />
         </g>
+        {planeOnly && <path className="plane-rays" strokeWidth="4" d="m541 -6 5-15m5 24 14-9m-11 19 15-3" />}
       </svg>
     </div>
   )

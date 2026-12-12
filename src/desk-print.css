@@ -1,0 +1,73 @@
+.desk-print {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  aspect-ratio: 1374 / 1145;
+}
+
+.desk-print img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.desk-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.desk-print .steam {
+  left: 80.5%;
+  top: 46%;
+  width: 7.4%;
+  height: 20%;
+  color: white;
+  stroke-width: 4;
+}
+
+/* Screen bounds in the 1374 × 1145 print: (591, 279) to (1010, 609). */
+.desk-print .monitor {
+  --signal-glow: #367bff99;
+  container-type: inline-size;
+  left: 43.01%;
+  top: 24.37%;
+  width: 30.5%;
+  height: 28.82%;
+  padding: 0;
+  background: none;
+  color: #87b1ff;
+  font: 400 1rem/1.2 var(--mono);
+  text-shadow: 0 0 .4em var(--signal-glow);
+  border-radius: 5%;
+}
+
+.desk-print .monitor::after { content: none; }
+.desk-print .monitor:hover { box-shadow: inset 0 0 2em #1748ff59; }
+.desk-print .desk-clock { font-size: 11cqw; }
+.desk-print .terminal {
+  position: absolute;
+  left: 8%;
+  top: 11%;
+  width: 24%;
+  color: #245aff;
+  filter: drop-shadow(0 0 1.5cqw #1047ff66);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-print .terminal path + path { animation: desk-cursor 1.16s steps(1) infinite; }
+  .desk-stars path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: desk-glint 5s ease-in-out infinite;
+  }
+  .desk-stars g + g path { animation-delay: -2.5s; }
+}
+
+@keyframes desk-cursor { 60% { opacity: .16; } }
+@keyframes desk-glint {
+  16% { transform: scale(.54) rotate(-10deg); }
+  25% { transform: scale(1.14) rotate(5deg); }
+  40% { transform: none; }
+}

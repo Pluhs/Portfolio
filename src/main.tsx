@@ -14,6 +14,7 @@ import './edition.css'
 import './edition-work.css'
 import './chroma.css'
 import './story.css'
+import './folio.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

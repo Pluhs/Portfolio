@@ -1,5 +1,5 @@
-.story #more-projects {
-  &:has(details[open]) .room:not(:has(.purring)) .monitor {
+:is(.story, .folio) #more-projects {
+  &:has(details[open]) :is(.room:not(:has(.purring)), .desk-print) .monitor {
     .terminal { display: none; }
     .project-signal {
       display: block;
@@ -7,7 +7,7 @@
       inset: 14%;
       width: 72%;
       height: 72%;
-      filter: drop-shadow(0 0 .14em #3ef39b99);
+      filter: drop-shadow(0 0 .14em var(--signal-glow, #3ef39b99));
     }
   }
 
@@ -18,7 +18,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .story #more-projects .room:not(:has(.purring)) .project-signal:not([data-paused=true] *) {
+  :is(.story, .folio) #more-projects :is(.room:not(:has(.purring)), .desk-print) .project-signal:not([data-paused=true] *) {
     .signal-route path:first-of-type {
       stroke-dasharray: 1;
       animation: var(--signal, none) 3.2s linear infinite;
