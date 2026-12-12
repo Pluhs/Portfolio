@@ -1,0 +1,52 @@
+.story #more-projects {
+  &:has(details[open]) .room:not(:has(.purring)) .monitor {
+    .terminal { display: none; }
+    .project-signal {
+      display: block;
+      position: absolute;
+      inset: 14%;
+      width: 72%;
+      height: 72%;
+      filter: drop-shadow(0 0 .14em #3ef39b99);
+    }
+  }
+
+  /* Chromium runs animations inside hidden SVG groups, so only name the active one. */
+  &:has(details:nth-of-type(1)[open]) .signal-route { display: inline; --signal: signal-trace; }
+  &:has(details:nth-of-type(2)[open]) .signal-seed { display: inline; --signal: signal-grow; }
+  &:has(details:nth-of-type(3)[open]) .signal-audio { display: inline; --signal: signal-beat; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story #more-projects .room:not(:has(.purring)) .project-signal:not([data-paused=true] *) {
+    .signal-route path:first-of-type {
+      stroke-dasharray: 1;
+      animation: var(--signal, none) 3.2s linear infinite;
+    }
+    .signal-seed g, .signal-audio path {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .signal-seed g { animation: var(--signal, none) 3.6s ease-in-out infinite; }
+    .signal-audio path { animation: var(--signal, none) .65s ease-in-out alternate infinite; }
+    .signal-audio path:nth-child(2) { animation-duration: .41s; }
+    .signal-audio path:nth-child(3) { animation-duration: .57s; animation-delay: -.4s; }
+    .signal-audio path:nth-child(4) { animation-duration: .36s; animation-delay: -.2s; }
+    .signal-audio path:nth-child(5) { animation-duration: .52s; }
+  }
+}
+
+@keyframes signal-trace {
+  0% { stroke-dashoffset: 1; }
+  58%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+@keyframes signal-grow {
+  0%, 9%, 100% { transform: scale(0); }
+  48% { transform: scale(.92, 1.08); }
+  60%, 88% { transform: scale(1); }
+}
+@keyframes signal-beat {
+  from { transform: scaleY(.22); }
+  to { transform: scaleY(1); }
+}

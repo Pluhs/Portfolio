@@ -202,9 +202,17 @@ const moreProjects = [
 export function MoreProjects() {
   return (
     <section className="shell section more" id="more-projects" aria-labelledby="more-heading">
+      <ProjectList />
+    </section>
+  )
+}
+
+export function ProjectList({ exclusive = false }: { exclusive?: boolean }) {
+  return (
+    <>
       <h2 id="more-heading">More projects</h2>
       {moreProjects.map(item => (
-        <details key={item.name}>
+        <details key={item.name} name={exclusive ? 'side-projects' : undefined}>
           <summary>
             <strong>{item.name}</strong>
             <span>{item.label}</span>
@@ -216,6 +224,6 @@ export function MoreProjects() {
           </div>
         </details>
       ))}
-    </section>
+    </>
   )
 }

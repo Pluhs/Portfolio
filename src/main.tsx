@@ -13,6 +13,7 @@ import './studio-sans.css'
 import './edition.css'
 import './edition-work.css'
 import './chroma.css'
+import './story.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

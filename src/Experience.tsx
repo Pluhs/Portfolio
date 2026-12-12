@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import './experience.css'
 
 type Entry = {
@@ -97,9 +98,10 @@ function ExperienceRow({ entry }: { entry: Entry }) {
   )
 }
 
-export function Experience() {
+export function Experience({ children }: { children?: ReactNode }) {
   return (
     <section className="shell section" id="experience" aria-labelledby="experience-heading">
+      {children}
       <h2 id="experience-heading">Experience</h2>
       <ul className="experience-entries">
         {entries.map((entry) => (

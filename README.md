@@ -14,15 +14,20 @@ npm run dev
 
 | Version | Preview path | Local branch |
 | --- | --- | --- |
-| Test 6 · Studio with Inter | `/Portfolio/` or `/Portfolio/?test=6` | `codex/test-6` |
+| Test 7 · Montréal from night to morning | `/Portfolio/` or `/Portfolio/?test=7` | `codex/test-7` |
+| Test 6 · Studio with Inter | `/Portfolio/?test=6` | `codex/test-6` |
 | Test 5 · Colour poster | `/Portfolio/?test=5` | `codex/test-5` |
 | Test 4 · Animated portrait | `/Portfolio/?test=4` | `codex/test-4` |
 | Test 3 · Rainy studio | `/Portfolio/?test=3` | `codex/test-3` |
 | Test 2 · Space explorer | `/Portfolio/?test=2` | `codex/test-2` |
 | Test 1 · Portrait | `/Portfolio/?test=1` | `codex/test-1` |
 
+Test 7 opens with the animated portrait and project gallery. Choose Studio to visit
+the rainy desk, then open a project to change the animation on the monitor.
+Experience overlooks the river at sunrise. Let’s talk leads to the daytime studio.
+
 Test 6 uses Test 1’s Inter and DM Mono typography throughout Test 3’s rainy studio.
-In either studio, switch the desk lamp, tap the monitor to see the Montréal clock,
+In any studio with the retro computer, switch the desk lamp, tap the monitor to see the Montréal clock,
 or pet the cat. The speaker plays synthesized rain only when enabled.
 
 Test 5 starts with a full-colour portrait. Tap it to switch between the original
@@ -33,7 +38,7 @@ In Test 4, move over the name, location or portrait. Tap the portrait to reveal
 the original photo in colour and the Montréal skyline. Tap again to return to the print.
 
 In Test 2, drag the astronaut and release it, or tap it to spin. Enter and Space work
-on the focused controls. The pause preference is stored in the browser. Tests 2–6
+on the focused controls. The pause preference is stored in the browser. Tests 2–7
 start paused when the system requests reduced motion.
 
 ## Production build

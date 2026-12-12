@@ -5,7 +5,8 @@ import { Portrait } from './Portrait'
 import { Experience } from './Experience'
 import { Work, MoreProjects } from './Work'
 import { AdventureIntro, MotionToggle, useMotion } from './Adventure'
-import { StudioWindow } from './Studio'
+import { StudioWindow, Tabby } from './Studio'
+import { DayStudio, NightProjects, Skyline } from './Story'
 import { RainSound } from './RainSound'
 
 const EMAIL = 'mohammed.alassad2001@gmail.com'
@@ -17,9 +18,11 @@ const versions = [
   { id: '4', theme: 'edition', color: '#f8f8f6' },
   { id: '5', theme: 'edition chroma', color: '#fff3cd' },
   { id: '6', theme: 'expedition studio studio-sans', color: '#07191b' },
+  { id: '7', theme: 'edition story', color: '#f8f8f6' },
 ]
 const { id: test, theme, color } = versions.find(v => v.id === preview) ?? versions[versions.length - 1]
 const studio = test === '3' || test === '6'
+const story = test === '7'
 
 function MontrealClock() {
   return (
@@ -77,8 +80,9 @@ function Header({ children }: { children?: ReactNode }) {
       </button>
       <nav id="navigation" className={open ? 'nav is-open' : 'nav'} aria-label="Main" onClick={() => setOpen(false)}>
         <a href="#work">Work</a>
+        {story && <a href="#more-projects">Studio</a>}
         <a href="#experience">Experience</a>
-        <a className="pill" href={`mailto:${EMAIL}`}>Let’s talk <Arrow /></a>
+        <a className="pill" href={story ? '#contact' : `mailto:${EMAIL}`}>Let’s talk <Arrow /></a>
       </nav>
       {children}
     </header>
@@ -113,6 +117,7 @@ function Intro({ paused }: { paused: boolean }) {
         <a className="pill" href="#work">View work <Arrow direction="down" /></a>
         <Socials />
       </div>
+      {story && <Tabby nap />}
     </section>
   )
 }
@@ -186,16 +191,20 @@ export default function App() {
       <Header>
         {studio && <RainSound />}
         {test !== '1' && <MotionToggle paused={paused} toggle={toggleMotion} />}
+        {story && <RainSound />}
       </Header>
       <main>
         {test === '2' || studio
           ? <AdventureIntro studio={studio} paused={paused}><Socials /></AdventureIntro>
           : <Intro paused={paused} />}
         <Work />
-        <MoreProjects />
-        <Experience />
+        {story ? <NightProjects paused={paused} /> : <MoreProjects />}
+        <Experience>{story && <Skyline />}</Experience>
       </main>
-      <Contact>{studio && <StudioWindow paused={paused} />}</Contact>
+      <Contact>
+        {studio && <StudioWindow paused={paused} />}
+        {story && <DayStudio />}
+      </Contact>
     </div>
   )
 }
